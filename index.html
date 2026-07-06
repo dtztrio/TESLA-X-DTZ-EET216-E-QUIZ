@@ -1,0 +1,1918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTZ TRIO · EET216 Material Science Practice Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+  --bg: #0a0c12;
+  --surface: #0f1117;
+  --surface2: #141820;
+  --surface3: #1a2030;
+  --border: #1e2640;
+  --border2: #26304e;
+  --ink: #e2e8f6;
+  --ink2: #94a3c0;
+  --ink3: #4a5878;
+  --accent: #4f8ef7;
+  --accent2: #7c6fff;
+  --accent-dim: #0d1630;
+  --accent-glow: rgba(79,142,247,.14);
+  --teal: #2dd4bf;
+  --teal-dim: #0a2028;
+  --green: #34d399;
+  --green-dim: #0a1e14;
+  --red: #f87171;
+  --red-dim: #1e0a0a;
+  --purple: #a78bfa;
+  --r: 16px;
+  --r-sm: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image:
+    radial-gradient(ellipse 900px 600px at 10% 0%, rgba(79,142,247,.06) 0%, transparent 70%),
+    radial-gradient(ellipse 700px 500px at 90% 30%, rgba(124,111,255,.05) 0%, transparent 60%),
+    radial-gradient(ellipse 500px 400px at 50% 100%, rgba(45,212,191,.04) 0%, transparent 60%);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(10,12,18,.92);
+  backdrop-filter: blur(20px);
+  position: sticky; top: 0; z-index: 50;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-badge {
+  background: linear-gradient(135deg, #4f8ef7, #7c6fff);
+  color: #fff; font-weight: 800; font-size: .72rem;
+  letter-spacing: 2px; padding: 6px 14px; border-radius: 50px;
+  text-transform: uppercase; font-family: 'JetBrains Mono', monospace; white-space: nowrap;
+}
+.brand-name { font-family: 'Fraunces', serif; font-size: 1.1rem; color: var(--ink); letter-spacing: .3px; line-height: 1.2; }
+.brand-sub { font-size: .7rem; color: var(--ink3); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+
+#timer {
+  font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 600;
+  color: var(--accent); background: var(--accent-dim);
+  border: 1px solid rgba(79,142,247,.25); padding: 7px 16px; border-radius: 50px;
+  letter-spacing: 2px; min-width: 96px; text-align: center; transition: all .3s;
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+#timer.warn { color: var(--red); background: var(--red-dim); border-color: rgba(248,113,113,.3); animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1}50%{opacity:.4} }
+
+#antiCheatOverlay {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  background: rgba(10,12,18,.97);
+  align-items: center; justify-content: center; flex-direction: column; gap: 20px;
+  text-align: center; padding: 30px;
+}
+#antiCheatOverlay.active { display: flex; }
+.ac-icon { font-size: 3rem; animation: shake .4s ease; color: var(--red); }
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.ac-title { font-family: 'Fraunces', serif; font-size: 1.6rem; color: var(--red); }
+.ac-body { color: var(--ink2); font-size: .9rem; max-width: 420px; line-height: 1.7; }
+.ac-count { font-family: 'JetBrains Mono', monospace; font-size: 2rem; font-weight: 700; color: var(--red); background: var(--red-dim); border: 1px solid rgba(248,113,113,.3); padding: 10px 28px; border-radius: 12px; }
+
+main { flex: 1; display: flex; justify-content: center; padding: 0 16px 120px; }
+#startScreen, #quizScreen, #resultScreen { width: 100%; max-width: 720px; }
+.hidden { display: none !important; }
+
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 32px 28px; margin-bottom: 20px; }
+.card-accent { border-color: rgba(79,142,247,.2); background: linear-gradient(145deg, var(--surface), rgba(79,142,247,.04)); }
+
+/* ── HERO ── */
+.hero-wrap { padding: 56px 0 8px; text-align: center; }
+.tesla-heading {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: .80rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.tesla-heading span { color: var(--accent); }
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 9px;
+  font-size: .7rem; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 500; margin-bottom: 22px;
+  background: var(--accent-dim); border: 1px solid rgba(79,142,247,.22); padding: 7px 16px 7px 13px; border-radius: 50px;
+}
+.hero-eyebrow i { font-size: .68rem; }
+.hero-title { font-family: 'Fraunces', serif; font-size: 2.5rem; line-height: 1.16; color: var(--ink); margin-bottom: 16px; font-weight: 600; letter-spacing: -.5px; }
+.hero-title span { color: var(--accent); font-style: italic; }
+.hero-desc { color: var(--ink2); font-size: .98rem; line-height: 1.75; max-width: 480px; margin: 0 auto 30px; }
+
+.hero-stats { display: flex; align-items: center; justify-content: center; gap: 0; margin-bottom: 36px; flex-wrap: wrap; }
+.hero-stat { padding: 0 26px; text-align: center; }
+.hero-stat-num { font-family: 'JetBrains Mono', monospace; font-size: 1.9rem; font-weight: 700; color: var(--ink); line-height: 1; }
+.hero-stat-num i { font-size: 1.1rem; color: var(--accent); margin-right: 4px; }
+.hero-stat-label { font-size: .66rem; color: var(--ink3); text-transform: uppercase; letter-spacing: 1.8px; margin-top: 7px; font-weight: 500; }
+.hero-stat-div { width: 1px; height: 38px; background: var(--border); flex-shrink: 0; }
+
+/* ── SECTION TILES ── */
+.section-tiles { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 36px; }
+.section-tile { background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 18px 14px; text-align: center; transition: border-color .2s, transform .2s; }
+.section-tile:hover { border-color: rgba(79,142,247,.3); transform: translateY(-2px); }
+.section-tile-icon { width: 40px; height: 40px; margin: 0 auto 10px; border-radius: 12px; background: var(--accent-dim); border: 1px solid rgba(79,142,247,.22); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 1rem; }
+.section-tile-name { font-size: .82rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.section-tile-meta { font-size: .68rem; color: var(--ink3); font-family: 'JetBrains Mono', monospace; }
+
+/* ── HOW IT WORKS ── */
+.section-heading { display: flex; align-items: center; gap: 12px; margin: 40px 0 18px; }
+.section-heading-icon { width: 34px; height: 34px; border-radius: 10px; background: var(--accent-dim); border: 1px solid rgba(79,142,247,.22); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: .85rem; flex-shrink: 0; }
+.section-heading-text { font-family: 'Fraunces', serif; font-size: 1.25rem; color: var(--ink); font-weight: 600; }
+
+.flow-grid { display: grid; gap: 10px; }
+.flow-item { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; }
+.flow-icon { width: 38px; height: 38px; border-radius: 11px; background: linear-gradient(135deg, #4f8ef7, #7c6fff); display: flex; align-items: center; justify-content: center; color: #fff; font-size: .85rem; flex-shrink: 0; margin-top: 1px; }
+.flow-body { flex: 1; }
+.flow-title { font-size: .9rem; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.flow-text { font-size: .84rem; color: var(--ink2); line-height: 1.6; }
+
+/* ── FORMAT BREAKDOWN ── */
+.format-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.format-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 14px; padding: 20px 18px; }
+.format-icon-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.format-icon { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+.format-icon.mc { background: var(--accent-dim); border: 1px solid rgba(79,142,247,.22); color: var(--accent); }
+.format-icon.fb { background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.25); color: var(--purple); }
+.format-name { font-size: .88rem; font-weight: 700; color: var(--ink); }
+.format-count { font-size: .68rem; color: var(--ink3); font-family: 'JetBrains Mono', monospace; }
+.format-text { font-size: .82rem; color: var(--ink2); line-height: 1.6; }
+
+.rules-list { display: grid; gap: 8px; margin: 0; }
+.rule-item { display: flex; gap: 14px; align-items: flex-start; font-size: .87rem; color: var(--ink2); line-height: 1.55; padding: 14px 16px; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; }
+.rule-icon { width: 30px; height: 30px; border-radius: 8px; flex-shrink: 0; background: var(--accent-dim); border: 1px solid rgba(79,142,247,.2); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: .78rem; margin-top: 1px; }
+.rule-text { flex: 1; padding-top: 3px; }
+.rule-text strong { color: var(--ink); }
+
+.gate-box { border: 1px solid rgba(79,142,247,.2); border-radius: var(--r); padding: 24px; background: linear-gradient(145deg, rgba(79,142,247,.05), transparent); margin: 0; }
+.gate-label-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.gate-label-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--accent-dim); border: 1px solid rgba(79,142,247,.22); display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: .8rem; flex-shrink: 0; }
+.gate-label { font-size: .92rem; color: var(--ink); font-weight: 700; }
+.gate-sub { font-size: .8rem; color: var(--ink3); margin: -10px 0 16px 40px; }
+.gate-links { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.gate-link { flex: 1; min-width: 160px; display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border2); background: var(--surface2); text-decoration: none; color: var(--ink); font-size: .88rem; font-weight: 600; transition: border-color .15s, background .15s; position: relative; }
+.gate-link:hover { border-color: rgba(79,142,247,.35); background: var(--surface3); }
+.gate-link.joined { border-color: var(--teal); }
+.gate-link .gl-icon { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(79,142,247,.1); font-size: 1rem; flex-shrink: 0; color: var(--accent); }
+.gate-link.joined .gl-icon { background: rgba(45,212,191,.15); color: var(--teal); }
+.gl-check { position: absolute; top: 8px; right: 10px; color: var(--teal); font-size: .8rem; opacity: 0; transition: opacity .15s; }
+.gate-link.joined .gl-check { opacity: 1; }
+.gate-status { display: flex; align-items: center; gap: 8px; font-size: .83rem; color: var(--ink3); }
+.gate-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border2); flex-shrink: 0; transition: background .2s; }
+.gate-status.ok .gate-dot { background: var(--teal); }
+.gate-status.ok { color: var(--teal); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(135deg, #4f8ef7, #7c6fff); color: #fff; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 700; font-size: .95rem; cursor: pointer; letter-spacing: .3px; font-family: 'Outfit', sans-serif; transition: transform .15s, box-shadow .15s, opacity .2s; }
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(79,142,247,.3); }
+.btn:disabled { opacity: .3; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn-ghost { background: transparent; color: var(--accent); border: 1px solid var(--border2); padding: 12px 22px; border-radius: 50px; font-weight: 600; font-size: .9rem; cursor: pointer; font-family: 'Outfit', sans-serif; transition: border-color .15s, background .15s; display: inline-flex; align-items: center; gap: 8px; }
+.btn-ghost:hover { background: var(--accent-glow); border-color: rgba(79,142,247,.35); }
+.btn-ghost:disabled { opacity: .35; cursor: not-allowed; }
+
+.begin-footer { text-align: center; margin-top: 8px; }
+.begin-hint { font-size: .76rem; color: var(--ink3); margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+
+#progressWrap { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; padding-top: 28px; }
+.progress-bar-track { height: 4px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius: 4px; transition: width .3s; }
+.section-dots-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.section-label { font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--ink3); font-family: 'JetBrains Mono', monospace; min-width: 120px; display: flex; align-items: center; gap: 6px; }
+.dots-group { display: flex; gap: 5px; flex-wrap: wrap; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--border2); cursor: pointer; transition: background .15s, transform .1s; }
+.dot:hover { transform: scale(1.35); }
+.dot.answered { background: rgba(79,142,247,.4); border: 1px solid var(--accent); }
+.dot.current { background: var(--accent); box-shadow: 0 0 0 3px rgba(79,142,247,.25); }
+.dot.correct { background: var(--green); }
+.dot.wrong { background: var(--red); }
+
+.q-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.q-section-tag { font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-family: 'JetBrains Mono', monospace; font-weight: 600; background: var(--accent-dim); padding: 4px 10px; border-radius: 20px; border: 1px solid rgba(79,142,247,.2); display: inline-flex; align-items: center; gap: 6px; }
+.q-counter { font-size: .78rem; color: var(--ink3); font-family: 'JetBrains Mono', monospace; }
+.q-type-tag { font-size: .65rem; color: var(--purple); background: rgba(167,139,250,.1); border: 1px solid rgba(167,139,250,.25); padding: 3px 9px; border-radius: 20px; font-family: 'JetBrains Mono', monospace; margin-left: 6px; display: inline-flex; align-items: center; gap: 5px; }
+
+.q-text { font-size: 1.15rem; line-height: 1.65; color: var(--ink); margin: 0 0 26px; animation: fadeUp .25s ease; font-family: 'Fraunces', serif; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)} }
+
+.opt { display: flex; align-items: flex-start; gap: 14px; padding: 15px 18px; border-radius: 12px; border: 1px solid var(--border2); margin-bottom: 10px; background: var(--surface2); cursor: pointer; transition: border-color .15s, background .15s, transform .1s; }
+.opt:hover { border-color: rgba(79,142,247,.35); background: var(--surface3); transform: translateX(3px); }
+.opt.selected { border-color: var(--accent); background: var(--accent-dim); }
+.opt.correct { border-color: var(--green); background: var(--green-dim); }
+.opt.wrong { border-color: var(--red); background: var(--red-dim); }
+.opt-letter { width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border2); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 700; color: var(--ink3); flex-shrink: 0; font-family: 'JetBrains Mono', monospace; transition: all .15s; margin-top: 1px; }
+.opt.selected .opt-letter { background: var(--accent); color: #fff; border-color: var(--accent); }
+.opt.correct .opt-letter { background: var(--green); color: #fff; border-color: var(--green); }
+.opt.wrong .opt-letter { background: var(--red); color: #fff; border-color: var(--red); }
+.opt-text { font-size: .93rem; line-height: 1.55; padding-top: 3px; }
+
+.fill-wrap { margin-bottom: 16px; }
+.fill-input {
+  width: 100%; padding: 14px 18px;
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 12px; color: var(--ink); font-size: 1rem;
+  font-family: 'Outfit', sans-serif; outline: none;
+  transition: border-color .2s;
+}
+.fill-input:focus { border-color: var(--accent); }
+.fill-input.correct { border-color: var(--green); background: var(--green-dim); }
+.fill-input.wrong { border-color: var(--red); background: var(--red-dim); }
+.fill-hint { font-size: .75rem; color: var(--ink3); margin-top: 8px; font-style: italic; display: flex; align-items: center; gap: 6px; }
+
+.nav-row { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; }
+.nav-left, .nav-right { display: flex; gap: 8px; }
+.kbd-hint { text-align: center; font-size: .68rem; color: var(--ink3); margin-top: 14px; font-family: 'JetBrains Mono', monospace; letter-spacing: .5px; }
+.kbd-hint kbd { background: var(--surface3); border: 1px solid var(--border2); border-radius: 4px; padding: 1px 6px; font-family: 'JetBrains Mono', monospace; }
+
+.result-hero { text-align: center; padding: 26px 0 22px; border-bottom: 1px solid var(--border); margin-bottom: 26px; }
+.result-ring { display: inline-flex; align-items: center; justify-content: center; width: 124px; height: 124px; border-radius: 50%; border: 3px solid var(--accent); background: var(--accent-dim); margin-bottom: 16px; position: relative; }
+.result-ring::after { content: ''; position: absolute; inset: -8px; border-radius: 50%; border: 1px solid rgba(79,142,247,.15); }
+.result-score { font-family: 'JetBrains Mono', monospace; font-size: 2.4rem; font-weight: 700; color: var(--accent); }
+.result-of { font-size: .8rem; color: var(--ink3); margin-top: 2px; }
+.result-pct { font-family: 'Fraunces', serif; font-size: 1.5rem; color: var(--ink); margin-bottom: 6px; }
+.result-msg { color: var(--ink2); font-size: .9rem; line-height: 1.6; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+.breakdown-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 12px; margin-bottom: 26px; }
+.bd-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+.bd-name { font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.bd-score { font-size: 1.5rem; font-weight: 800; color: var(--ink); font-family: 'JetBrains Mono', monospace; }
+.bd-total { font-size: .75rem; color: var(--ink3); }
+.bd-bar { height: 3px; background: var(--border); border-radius: 3px; margin-top: 12px; overflow: hidden; }
+.bd-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .8s; }
+
+.review-section-title { font-family: 'Fraunces', serif; font-size: 1.15rem; color: var(--ink); border-bottom: 1px solid var(--border); padding-bottom: 12px; margin: 22px 0 16px; display: flex; align-items: center; gap: 10px; }
+.review-item { border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 12px; background: var(--surface2); }
+.review-item.right { border-left: 3px solid var(--green); }
+.review-item.miss { border-left: 3px solid var(--red); }
+.ri-q { font-size: .92rem; color: var(--ink); margin-bottom: 10px; line-height: 1.6; }
+.ri-section { font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.ri-ans { font-size: .84rem; margin-top: 5px; display: flex; align-items: flex-start; gap: 7px; }
+.ri-ans.right { color: var(--green); }
+.ri-ans.wrong { color: var(--red); }
+.ri-ans.correct-reveal { color: var(--teal); }
+
+.explain-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: 1px solid var(--border); border-radius: 9px; padding: 10px 16px; font-size: .82rem; color: var(--ink3); cursor: pointer; font-family: 'Outfit', sans-serif; margin-top: 14px; transition: border-color .15s, color .15s; }
+.explain-btn:hover { border-color: var(--border2); color: var(--ink); }
+.explain-btn.open { border-color: rgba(79,142,247,.3); color: var(--accent); }
+.explain-arrow { font-size: .65rem; transition: transform .2s; }
+.explain-btn.open .explain-arrow { transform: rotate(180deg); }
+.explain-box { display: none; margin-top: 12px; padding: 16px 18px; background: rgba(79,142,247,.04); border: 1px solid rgba(79,142,247,.12); border-radius: 10px; font-size: .85rem; line-height: 1.7; color: var(--ink2); }
+.explain-box.open { display: block; animation: fadeUp .2s ease; }
+.ex-step { margin-bottom: 14px; }
+.ex-step:last-child { margin-bottom: 0; }
+.ex-step-label { font-size: .65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-family: 'JetBrains Mono', monospace; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.ex-step-body { color: #c0d4f4; line-height: 1.9; font-size: .85rem; }
+
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--red-dim); border: 1px solid rgba(248,113,113,.4); color: #fca5a5; padding: 12px 20px; border-radius: 50px; font-size: .85rem; font-weight: 600; z-index: 200; display: flex; align-items: center; gap: 8px; animation: toastIn .25s ease; white-space: nowrap; }
+@keyframes toastIn { from{opacity:0;transform:translateX(-50%) translateY(12px)}to{opacity:1;transform:translateX(-50%) translateY(0)} }
+
+footer { text-align: center; font-size: .7rem; color: var(--ink3); padding: 18px; border-top: 1px solid var(--border); letter-spacing: .5px; font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+footer i { color: var(--accent); }
+
+/* ── DTZ CALCULATOR ── */
+.calc-fab {
+  position: fixed; right: 20px; bottom: 20px; z-index: 480;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #4f8ef7, #7c6fff);
+  color: #fff; border: none; font-size: 1.2rem; cursor: pointer;
+  box-shadow: 0 10px 30px rgba(79,142,247,.35), 0 2px 8px rgba(0,0,0,.3);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .15s, box-shadow .15s;
+}
+.calc-fab:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 14px 36px rgba(79,142,247,.45); }
+.calc-fab.hidden { display: none !important; }
+
+.calc-backdrop {
+  position: fixed; inset: 0; z-index: 485;
+  background: rgba(6,7,11,.55);
+  backdrop-filter: blur(3px);
+}
+.calc-backdrop.hidden { display: none !important; }
+
+.calc-panel {
+  position: fixed; left: 50%; top: 50%; z-index: 490;
+  transform: translate(-50%, -50%);
+  width: min(92vw, 380px);
+  height: min(85vh, 620px);
+  max-width: calc(100vw - 24px);
+  max-height: calc(100vh - 24px);
+  background: rgba(13,15,22,.99);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(79,142,247,.35);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.65), 0 0 0 1px rgba(79,142,247,.08), 0 4px 24px rgba(79,142,247,.15);
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: calcIn .18s ease;
+}
+.calc-panel.hidden { display: none !important; }
+.calc-panel.dragged { transform: none; }
+@keyframes calcIn { from{opacity:0;transform:translate(-50%,-46%) scale(.94);} to{opacity:1;transform:translate(-50%,-50%) scale(1);} }
+
+.calc-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, rgba(79,142,247,.16), rgba(124,111,255,.1));
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  flex-shrink: 0;
+  border-radius: 22px 22px 0 0;
+}
+.calc-header:active { cursor: grabbing; }
+.calc-header-title { font-size: .85rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 8px; font-family: 'Outfit', sans-serif; letter-spacing: .5px; }
+.calc-header-title i { color: var(--accent); }
+.calc-close-btn { background: none; border: none; color: var(--ink3); font-size: 1rem; cursor: pointer; width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: background .15s, color .15s; }
+.calc-close-btn:hover { background: var(--surface3); color: var(--ink); }
+
+.calc-mode-row { display: flex; gap: 6px; padding: 8px 12px 0; }
+.calc-mode-btn { flex: 1; font-size: .65rem; font-family: 'JetBrains Mono', monospace; letter-spacing: 1px; padding: 5px 0; border-radius: 7px; border: 1px solid var(--border2); background: var(--surface2); color: var(--ink3); cursor: pointer; transition: all .15s; }
+.calc-mode-btn.active { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+.calc-display { padding: 14px 16px 10px; text-align: right; }
+.calc-expr { font-family: 'JetBrains Mono', monospace; font-size: .78rem; color: var(--ink3); min-height: 16px; word-break: break-all; letter-spacing: .3px; }
+.calc-result { font-family: 'JetBrains Mono', monospace; font-size: 1.7rem; font-weight: 700; color: var(--ink); margin-top: 4px; word-break: break-all; line-height: 1.2; }
+.calc-result.err { color: var(--red); font-size: 1.1rem; }
+
+.calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; padding: 10px 14px 16px; flex: 1; align-content: start; }
+.calc-btn {
+  border: 1px solid var(--border2); background: var(--surface2); color: var(--ink);
+  font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 600;
+  border-radius: 12px; padding: 15px 0; cursor: pointer;
+  transition: background .12s, border-color .12s, transform .08s;
+  user-select: none;
+}
+.calc-btn:active { transform: scale(.94); }
+.calc-btn:hover { border-color: rgba(79,142,247,.35); background: var(--surface3); }
+.calc-btn.op { color: var(--accent); background: var(--accent-dim); border-color: rgba(79,142,247,.22); }
+.calc-btn.fn { color: var(--purple); font-size: .85rem; }
+.calc-btn.clear { color: var(--red); }
+.calc-btn.equals { background: linear-gradient(135deg, #4f8ef7, #7c6fff); color: #fff; border: none; grid-column: span 1; }
+
+.calc-mode-row { flex-shrink: 0; }
+.calc-display { flex-shrink: 0; }
+
+@media(max-width:640px){
+  .calc-fab { right: 16px; bottom: 16px; }
+}
+
+@media(max-width:500px){
+  .card { padding: 22px 16px; }
+  .hero-wrap { padding: 38px 0 4px; }
+  .hero-title { font-size: 1.85rem; }
+  .hero-desc { font-size: .9rem; }
+  .hero-stats { gap: 0; }
+  .hero-stat { padding: 0 14px; }
+  .hero-stat-div { height: 30px; }
+  .q-text { font-size: 1rem; }
+  .section-tiles { grid-template-columns: 1fr; gap: 10px; }
+  .format-grid { grid-template-columns: 1fr; }
+  .breakdown-grid { grid-template-columns: repeat(2,1fr); }
+  .section-dots-row { flex-direction: column; align-items: flex-start; }
+  .topbar { padding: 12px 16px; }
+  .gate-sub { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ANTI-CHEAT OVERLAY -->
+<div id="antiCheatOverlay">
+  <i class="fa-solid fa-ban ac-icon"></i>
+  <div class="ac-title">Tab Switch Detected</div>
+  <div class="ac-body">Switching tabs during the quiz resets and reshuffles all questions to ensure fairness.</div>
+  <div class="ac-count" id="acCount">Restarting…</div>
+  <div style="font-size:.8rem;color:var(--ink3)"><i class="fa-solid fa-arrow-turn-up" style="margin-right:6px;"></i>Return to this tab and wait for the countdown.</div>
+</div>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-badge">TESLA X DTZ</span>
+    <div>
+      <div class="brand-sub"><i class="fa-solid fa-diagram-project" style="margin-right:5px;"></i>EET216 · Material Science</div>
+    </div>
+  </div>
+  <div id="timer" class="hidden"><i class="fa-regular fa-clock"></i><span id="timerText">60:00</span></div>
+</div>
+
+<main>
+
+<!-- START SCREEN -->
+<div id="startScreen">
+
+  <!-- HERO -->
+  <div class="hero-wrap">
+    <h1 class="tesla-heading">TESLA ACADEMY <span>X</span> DTZ TRIO</h1>
+    <div class="hero-eyebrow"><i class="fa-solid fa-diagram-project"></i> EET216 Material Science Practice Quiz</div>
+    <h1 class="hero-title">Crystals, phases &amp; alloys,<br><span>tested properly.</span></h1>
+    <p class="hero-desc">Questions compiled from real past-question compilations — Crystal Structures &amp; Atomic Bonding, Phase Diagrams &amp; Alloys, and Mechanical Properties &amp; Electronic Materials. Shuffled every attempt, timed at 60 minutes, with a built-in scientific calculator and full explanations waiting on the other side.</p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num"><i class="fa-solid fa-list-check"></i><span id="heroTotalQ">--</span></div>
+        <div class="hero-stat-label">Questions</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><i class="fa-solid fa-hourglass-half"></i>60</div>
+        <div class="hero-stat-label">Minutes</div>
+      </div>
+      <div class="hero-stat-div"></div>
+      <div class="hero-stat">
+        <div class="hero-stat-num"><i class="fa-solid fa-layer-group"></i>3</div>
+        <div class="hero-stat-label">Topics</div>
+      </div>
+    </div>
+
+    <div class="section-tiles">
+      <div class="section-tile">
+        <div class="section-tile-icon"><i class="fa-solid fa-cubes"></i></div>
+        <div class="section-tile-name">Crystal Structures &amp; Bonding</div>
+        <div class="section-tile-meta">Lattices · Miller Indices · Quantum Numbers</div>
+      </div>
+      <div class="section-tile">
+        <div class="section-tile-icon"><i class="fa-solid fa-chart-area"></i></div>
+        <div class="section-tile-name">Phase Diagrams &amp; Alloys</div>
+        <div class="section-tile-meta">Gibbs' Phase Rule · Steel · Corrosion</div>
+      </div>
+      <div class="section-tile">
+        <div class="section-tile-icon"><i class="fa-solid fa-microchip"></i></div>
+        <div class="section-tile-name">Mechanical &amp; Electronic Materials</div>
+        <div class="section-tile-meta">Ductility · Semiconductors · PN Junctions</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section-heading">
+    <div class="section-heading-icon"><i class="fa-solid fa-gears"></i></div>
+    <div class="section-heading-text">How the quiz runs</div>
+  </div>
+  <div class="flow-grid">
+    <div class="flow-item">
+      <div class="flow-icon"><i class="fa-solid fa-shuffle"></i></div>
+      <div class="flow-body">
+        <div class="flow-title">Fresh order every session</div>
+        <div class="flow-text">All questions are reshuffled each time you start, so memorizing answer positions won't help — you have to actually know the material.</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-icon"><i class="fa-solid fa-eye"></i></div>
+      <div class="flow-body">
+        <div class="flow-title">Stay on this tab</div>
+        <div class="flow-text">Switching tabs or apps mid-quiz triggers a 20-second countdown, then resets and reshuffles everything. This keeps the practice honest.</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-icon"><i class="fa-solid fa-stopwatch"></i></div>
+      <div class="flow-body">
+        <div class="flow-title">60-minute countdown</div>
+        <div class="flow-text">The timer starts the moment you press Begin and auto-submits your quiz at zero, whatever state it's in.</div>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="flow-icon"><i class="fa-solid fa-compass"></i></div>
+      <div class="flow-body">
+        <div class="flow-title">Jump around freely</div>
+        <div class="flow-text">Tap any dot in the progress tracker to revisit or skip ahead, or use the arrow keys on desktop. Nothing locks once answered.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORMAT / CALCULATOR -->
+  <div class="section-heading">
+    <div class="section-heading-icon"><i class="fa-solid fa-pen-ruler"></i></div>
+    <div class="section-heading-text">Format &amp; tools</div>
+  </div>
+  <div class="format-grid">
+    <div class="format-card">
+      <div class="format-icon-row">
+        <div class="format-icon mc"><i class="fa-solid fa-list-ul"></i></div>
+        <div>
+          <div class="format-name">Multiple choice</div>
+          <div class="format-count">Every question</div>
+        </div>
+      </div>
+      <div class="format-text">Pick one of four options. Use keys <strong style="color:var(--ink)">1–4</strong> on desktop to select instantly.</div>
+    </div>
+    <div class="format-card">
+      <div class="format-icon-row">
+        <div class="format-icon fb"><i class="fa-solid fa-calculator"></i></div>
+        <div>
+          <div class="format-name">DTZ Calculator</div>
+          <div class="format-count">Available every question</div>
+        </div>
+      </div>
+      <div class="format-text">Tap the floating calculator button to work through packing-factor, phase-fraction, and other numeric questions without leaving the question.</div>
+    </div>
+  </div>
+
+  <!-- RULES -->
+  <div class="section-heading">
+    <div class="section-heading-icon"><i class="fa-solid fa-clipboard-list"></i></div>
+    <div class="section-heading-text">Before you begin</div>
+  </div>
+  <div class="rules-list">
+    <div class="rule-item">
+      <span class="rule-icon"><i class="fa-solid fa-layer-group"></i></span>
+      <span class="rule-text">Questions are drawn from <strong>Crystal Structures &amp; Atomic Bonding</strong>, <strong>Phase Diagrams &amp; Alloys</strong>, and <strong>Mechanical Properties &amp; Electronic Materials</strong>.</span>
+    </div>
+    <div class="rule-item">
+      <span class="rule-icon"><i class="fa-solid fa-dice"></i></span>
+      <span class="rule-text">Order is <strong>shuffled every session</strong> — no two attempts look the same.</span>
+    </div>
+    <div class="rule-item">
+      <span class="rule-icon"><i class="fa-solid fa-triangle-exclamation"></i></span>
+      <span class="rule-text"><strong>Tab-switching resets the quiz</strong> after a 20-second countdown and reshuffles everything.</span>
+    </div>
+    <div class="rule-item">
+      <span class="rule-icon"><i class="fa-solid fa-hourglass-end"></i></span>
+      <span class="rule-text">A <strong>60-minute timer</strong> starts on Begin and auto-submits at zero.</span>
+    </div>
+    <div class="rule-item">
+      <span class="rule-icon"><i class="fa-solid fa-circle-dot"></i></span>
+      <span class="rule-text">Tap any dot to jump between questions. Use <strong>← →</strong> on desktop.</span>
+    </div>
+    <div class="rule-item">
+      <span class="rule-icon"><i class="fa-solid fa-calculator"></i></span>
+      <span class="rule-text">A floating <strong>DTZ Calculator</strong> is available during the quiz for every computation question.</span>
+    </div>
+    <div class="rule-item">
+      <span class="rule-icon"><i class="fa-solid fa-flag-checkered"></i></span>
+      <span class="rule-text">You must answer at least <strong>30 questions</strong> before submitting.</span>
+    </div>
+  </div>
+
+  <!-- GATE -->
+  <div class="section-heading">
+    <div class="section-heading-icon"><i class="fa-solid fa-unlock-keyhole"></i></div>
+    <div class="section-heading-text">Unlock the quiz</div>
+  </div>
+  <div class="gate-box">
+    <div class="gate-label-row">
+      <span class="gate-label-icon"><i class="fa-solid fa-people-group"></i></span>
+      <span class="gate-label">Join Our Communities to continue</span>
+    </div>
+    
+    <div class="gate-sub">Tap both links below, then come back here to begin.</div>
+     <div class="gate-links">
+           <a class="gate-link" id="joinGroup" href="https://chat.whatsapp.com/LkqXsJ4wuyo7AYTZr4Ep6s" target="_blank" rel="noopener">
+      <span class="gl-icon"><i class="fa-solid fa-bullhorn"></i></span>TESLA ACADEMY 200L Group
+      <span class="gl-check"><i class="fa-solid fa-circle-check"></i></span>
+    </a>
+     <a class="gate-link" id="joinChannel" href="https://whatsapp.com/channel/0029Vb7UyiS8F2pHPr4zXb1d" target="_blank" rel="noopener">
+       <span class="gl-icon"><i class="fa-solid fa-bullhorn"></i></span>DTZ Trio Channel
+       <span class="gl-check"><i class="fa-solid fa-circle-check"></i></span>
+     </a>
+     <a class="gate-link" id="joinGroup" href="https://chat.whatsapp.com/IivQoADnmHa4WvhQ3Uh6f4" target="_blank" rel="noopener">
+       <span class="gl-icon"><i class="fa-solid fa-comments"></i></span>DTZ Trio Group
+       <span class="gl-check"><i class="fa-solid fa-circle-check"></i></span>
+     </a>
+   </div>
+   <div class="gate-status" id="gateStatus">
+     <span class="gate-dot"></span>
+     <span id="gateText">Tap all links above to unlock the quiz</span>
+   </div>
+   </div>
+
+  <div class="begin-footer">
+    <button class="btn" id="startBtn" disabled style="width:100%;margin-top:22px;font-size:1rem;padding:16px;border-radius:50px;">
+      <i class="fa-solid fa-play"></i> Begin Quiz
+    </button>
+    <div class="begin-hint"><i class="fa-solid fa-shield-halved"></i> Your progress only exists in this session — nothing is saved if you close the tab.</div>
+  </div>
+
+</div><!-- end startScreen -->
+
+<!-- QUIZ SCREEN -->
+<div id="quizScreen" class="hidden">
+  <div id="progressWrap">
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="section-dots-row">
+      <span class="section-label"><i class="fa-solid fa-cubes"></i>Crystal &amp; Bonding</span>
+      <div class="dots-group" id="dotsA"></div>
+    </div>
+    <div class="section-dots-row">
+      <span class="section-label"><i class="fa-solid fa-chart-area"></i>Phases &amp; Alloys</span>
+      <div class="dots-group" id="dotsB"></div>
+    </div>
+    <div class="section-dots-row">
+      <span class="section-label"><i class="fa-solid fa-microchip"></i>Mech. &amp; Electronic</span>
+      <div class="dots-group" id="dotsC"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-meta">
+      <div style="display:flex;align-items:center;gap:6px;">
+        <span class="q-section-tag" id="sectionTag"></span>
+        <span class="q-type-tag hidden" id="typeTag"><i class="fa-solid fa-pen"></i> Fill-in</span>
+      </div>
+      <span class="q-counter" id="qCounter"></span>
+    </div>
+    <div class="q-text" id="qText"></div>
+    <div id="optsWrap"></div>
+    <div class="nav-row">
+      <div class="nav-left">
+        <button class="btn-ghost" id="backBtn"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      </div>
+      <div class="nav-right">
+        <button class="btn" id="nextBtn">Next <i class="fa-solid fa-arrow-right"></i></button>
+        <button class="btn hidden" id="finishBtn"><i class="fa-solid fa-check"></i> Submit Quiz</button>
+      </div>
+    </div>
+    <div class="kbd-hint">Keyboard: <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to navigate &nbsp;·&nbsp; <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>4</kbd> to select</div>
+  </div>
+</div>
+
+<!-- RESULT SCREEN -->
+<div id="resultScreen" class="hidden">
+  <div class="card">
+    <div class="result-hero">
+      <div class="result-ring">
+        <div>
+          <div class="result-score" id="resultScore">0</div>
+          <div class="result-of">/ 0</div>
+        </div>
+      </div>
+      <div class="result-pct" id="resultPct"></div>
+      <div class="result-msg" id="resultMsg"></div>
+    </div>
+    <div class="breakdown-grid" id="breakdownGrid"></div>
+    <div class="review-section-title"><i class="fa-solid fa-magnifying-glass"></i> Question Review</div>
+    <div id="reviewList"></div>
+    <button class="btn" id="retryBtn" style="width:100%;margin-top:22px;font-size:1rem;padding:16px;border-radius:50px;">
+      <i class="fa-solid fa-rotate-right"></i> Retake Quiz (New Shuffle)
+    </button>
+  </div>
+</div>
+
+</main>
+
+<!-- CALCULATOR -->
+<button class="calc-fab hidden" id="calcFab" aria-label="Open calculator"><i class="fa-solid fa-calculator"></i></button>
+<div class="calc-backdrop hidden" id="calcBackdrop"></div>
+<div class="calc-panel hidden" id="calcPanel">
+  <div class="calc-header" id="calcHeader">
+    <span class="calc-header-title"><i class="fa-solid fa-up-down-left-right"></i> DTZ CALCULATOR</span>
+    <button class="calc-close-btn" id="calcClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="calc-mode-row">
+    <button class="calc-mode-btn active" id="calcModeDeg">DEG</button>
+    <button class="calc-mode-btn" id="calcModeRad">RAD</button>
+  </div>
+  <div class="calc-display">
+    <div class="calc-expr" id="calcExpr">&nbsp;</div>
+    <div class="calc-result" id="calcResult">0</div>
+  </div>
+  <div class="calc-grid" id="calcGrid"></div>
+</div>
+
+<footer><i class="fa-solid fa-diagram-project"></i> DTZ TRIO &nbsp;·&nbsp; EET216 Material Science &nbsp;·&nbsp; Crystals, Phases &amp; Alloys</footer>
+
+<script>
+// ── ALL QUESTIONS ──
+const RAW_QUESTIONS = {
+
+  crystal: [
+    {type:'mcq', q:"A phase is a region of material that is physically distinct and chemically:",
+     opts:["Heterogeneous","Homogeneous","Anisotropic","Amorphous"], ans:1,
+     explain:[{l:"Answer",b:"A phase is a physically distinct region of a material that is chemically homogeneous throughout."}]},
+
+    {type:'mcq', q:"According to Bravais, how many possible lattice types exist in three-dimensional space?",
+     opts:["7","10","14","32"], ans:2,
+     explain:[{l:"Answer",b:"There are 14 possible Bravais lattices, distributed among the 7 crystal systems."}]},
+
+    {type:'mcq', q:"What is the correct order of coordination numbers for Simple Cubic, BCC, and FCC structures respectively?",
+     opts:["8, 6, 12","6, 8, 12","12, 8, 6","6, 12, 8"], ans:1,
+     explain:[{l:"Answer",b:"Simple cubic = 6, BCC = 8, FCC = 12, matching the reference answer key's ordering."}]},
+
+    {type:'mcq', q:"How many lattice points are contained in a primitive unit cell?",
+     opts:["4","2","8","1"], ans:3,
+     explain:[{l:"Answer",b:"A primitive cell, by definition, contains exactly one lattice point."}]},
+
+    {type:'mcq', q:"How many lattice points are there in a rhombohedral unit cell?",
+     opts:["1","2","4","6"], ans:0,
+     explain:[{l:"Answer",b:"The rhombohedral (trigonal) unit cell is primitive, containing 1 lattice point."}]},
+
+    {type:'mcq', q:"How many atoms are present in the unit cell of an HCP structure?",
+     opts:["4","6","8","12"], ans:1,
+     explain:[{l:"Answer",b:"The HCP unit cell contains 6 atoms in total."}]},
+
+    {type:'mcq', q:"What is the minimum number of ions present in the unit cell of an ionic crystal with an FCC space lattice?",
+     opts:["4","6","8","12"], ans:2,
+     explain:[{l:"Answer",b:"For an ionic crystal on an FCC lattice (like NaCl), the minimum ion count in the unit cell is 8."}]},
+
+    {type:'mcq', q:"In a simple cubic crystal structure with atomic radius r, the nearest-neighbour distance is quoted (per this course's reference key) as:",
+     opts:["2r","r√2","r√3","r"], ans:3,
+     explain:[{l:"Answer",b:"Per the reference answer key used for this course, the nearest neighbour distance for a simple cubic structure is given as r."}]},
+
+    {type:'mcq', q:"What is the nearest-neighbour distance in a BCC structure with lattice parameter a?",
+     opts:["a/2","(a√2)/2","(a√3)/2","a√3"], ans:2,
+     explain:[{l:"Answer",b:"In BCC, atoms touch along the body diagonal, giving a nearest-neighbour distance of (a√3)/2."}]},
+
+    {type:'mcq', q:"Which crystal system is described by a unit cell whose lattice parameters do not fit any of the higher-symmetry systems (the most general, least symmetric case)?",
+     opts:["Triclinic","Cubic","Hexagonal","Orthorhombic"], ans:0,
+     explain:[{l:"Answer",b:"The triclinic system has three unequal axes and three unequal, non-90° angles — the most general crystal system."}]},
+
+    {type:'mcq', q:"Which of the following metals crystallizes in the FCC structure?",
+     opts:["Chromium","Aluminium","Tungsten","Magnesium"], ans:1,
+     explain:[{l:"Answer",b:"Aluminium crystallizes in the face-centred cubic (FCC) structure."}]},
+
+    {type:'mcq', q:"For an FCC crystal with lattice parameter a, the atomic diameter is:",
+     opts:["a/2","(a√2)/2","a√3","a"], ans:1,
+     explain:[{l:"Answer",b:"In FCC, atoms touch along the face diagonal, so atomic diameter = (a√2)/2."}]},
+
+    {type:'mcq', q:"How many of the 14 Bravais lattices have exactly two lattice points per unit cell?",
+     opts:["3","5","7","9"], ans:1,
+     explain:[{l:"Answer",b:"5 of the 14 Bravais lattices have two lattice points per unit cell (the body- and base-centred types)."}]},
+
+    {type:'mcq', q:"What is the atomic packing factor (APF) of the diamond cubic structure?",
+     opts:["52%","68%","34%","74%"], ans:2,
+     explain:[{l:"Answer",b:"The diamond cubic structure has a relatively open packing with an APF of about 34%."}]},
+
+    {type:'mcq', q:"A unit cell has a = 5Å, b = 8Å, c = 3Å, α = 90°, β = 65°, γ = 54°. Which crystal system does this belong to?",
+     opts:["Monoclinic","Orthorhombic","Triclinic","Hexagonal"], ans:2,
+     explain:[{l:"Answer",b:"With all three axes unequal and none of the three angles equal (and not all 90°), this is the triclinic system."}]},
+
+    {type:'mcq', q:"How many faces does a tetragonal unit cell have?",
+     opts:["4","6","8","12"], ans:1,
+     explain:[{l:"Answer",b:"Like any parallelepiped unit cell, the tetragonal cell has 6 faces."}]},
+
+    {type:'mcq', q:"Magnesium has an HCP structure with lattice parameter a = 0.32 nm. What is its nearest-neighbour distance?",
+     opts:["0.16 nm","0.32 nm","0.64 nm","0.48 nm"], ans:1,
+     explain:[{l:"Answer",b:"In an ideal HCP structure, the nearest-neighbour distance equals the lattice parameter a, so it is 0.32 nm."}]},
+
+    {type:'mcq', q:"What is the atomic packing factor of an FCC unit cell?",
+     opts:["0.52","0.68","0.74","0.34"], ans:2,
+     explain:[{l:"Answer",b:"FCC is a close-packed structure with an APF of 0.74."}]},
+
+    {type:'mcq', q:"What is the atomic packing factor of a BCC unit cell?",
+     opts:["0.52","0.68","0.74","0.34"], ans:1,
+     explain:[{l:"Answer",b:"BCC has an atomic packing factor of 0.68."}]},
+
+    {type:'mcq', q:"What is the atomic packing factor of a simple cubic crystal?",
+     opts:["0.34","0.52","0.68","0.74"], ans:1,
+     explain:[{l:"Answer",b:"Simple cubic is the least efficiently packed common structure, with an APF of 0.52."}]},
+
+    {type:'mcq', q:"How many atoms are there per unit cell in an FCC structure?",
+     opts:["2","4","6","8"], ans:1,
+     explain:[{l:"Answer",b:"FCC has 4 atoms per unit cell (8 corners × 1/8 + 6 faces × 1/2)."}]},
+
+    {type:'mcq', q:"How many atoms are there per unit cell in a BCC structure?",
+     opts:["1","2","4","6"], ans:1,
+     explain:[{l:"Answer",b:"BCC has 2 atoms per unit cell (8 corners × 1/8 + 1 body-centre atom)."}]},
+
+    {type:'mcq', q:"How many atoms are there per unit cell in an HCP structure?",
+     opts:["2","4","6","8"], ans:2,
+     explain:[{l:"Answer",b:"The HCP unit cell contains 6 atoms in total."}]},
+
+    {type:'mcq', q:"A crystal structure has a = b ≠ c and α = β = γ = 90°. What system is this?",
+     opts:["Cubic","Tetragonal","Orthorhombic","Hexagonal"], ans:1,
+     explain:[{l:"Answer",b:"Two equal axes, one different, and all right angles describes the tetragonal system."}]},
+
+    {type:'mcq', q:"A crystal structure has a = b ≠ c, α = β = 90°, γ = 120°. What system is this?",
+     opts:["Tetragonal","Hexagonal","Rhombohedral","Monoclinic"], ans:1,
+     explain:[{l:"Answer",b:"Two equal axes with a 120° angle between them is characteristic of the hexagonal system."}]},
+
+    {type:'mcq', q:"A unit cell has three unequal lattice parameters and three unequal angles (none equal to 90°). What crystal system is this?",
+     opts:["Orthorhombic","Monoclinic","Triclinic","Rhombohedral"], ans:2,
+     explain:[{l:"Answer",b:"This describes the triclinic system, the least symmetric of the seven crystal systems."}]},
+
+    {type:'mcq', q:"A crystallographic plane has Miller indices (3 2 6). What are the intercepts of this plane on the a, b, c axes?",
+     opts:["(3a, 2b, 6c)","(a/3, b/2, c/6)","(a, b, c)","(6a, 3b, 2c)"], ans:1,
+     explain:[{l:"Answer",b:"Miller indices are the reciprocals of the fractional intercepts, so (3 2 6) corresponds to intercepts at (a/3, b/2, c/6)."}]},
+
+    {type:'mcq', q:"A plane is parallel to both the Y and Z axes. What are its Miller indices?",
+     opts:["(0 1 0)","(0 0 1)","(1 1 0)","(1 0 0)"], ans:3,
+     explain:[{l:"Answer",b:"A plane parallel to the Y and Z axes only intercepts the X-axis, giving Miller indices (1 0 0)."}]},
+
+    {type:'mcq', q:"A plane has Miller indices [3 3 6]. In terms of lattice parameters a and c (where two axes share parameter a), what are its intercepts?",
+     opts:["(a, a, 2c)","(3a, 3a, 6c)","(a/3, a/3, c/6)","(a, a, c)"], ans:0,
+     explain:[{l:"Answer",b:"Taking reciprocals of (3 3 6) and clearing to lowest terms gives intercepts of (a, a, 2c)."}]},
+
+    {type:'mcq', q:"Potassium has 19 protons in its nucleus. How many electrons does a neutral potassium atom have?",
+     opts:["17","18","19","20"], ans:2,
+     explain:[{l:"Answer",b:"A neutral atom has equal numbers of protons and electrons, so neutral potassium has 19 electrons."}]},
+
+    {type:'mcq', q:"A chloride ion (Cl⁻) has how many protons and electrons respectively?",
+     opts:["17 protons, 17 electrons","17 protons, 18 electrons","18 protons, 17 electrons","18 protons, 18 electrons"], ans:1,
+     explain:[{l:"Answer",b:"Chlorine's atomic number is 17 (17 protons). The Cl⁻ ion has gained one extra electron, giving it 18 electrons."}]},
+
+    {type:'mcq', q:"The atomic number of an element equals its number of:",
+     opts:["Neutrons","Protons","Electrons only in ions","Nucleons"], ans:1,
+     explain:[{l:"Answer",b:"Atomic number is defined as the number of protons in the nucleus."}]},
+
+    {type:'mcq', q:"True or False: The mass number of an atom equals the number of protons plus neutrons.",
+     opts:["True","False","Only for isotopes","Only for ions"], ans:0,
+     explain:[{l:"Answer",b:"Mass number = protons + neutrons, by definition."}]},
+
+    {type:'mcq', q:"What force holds protons and neutrons together in the nucleus?",
+     opts:["Electrostatic force","Gravitational force","Nuclear (strong) force","Magnetic force"], ans:2,
+     explain:[{l:"Answer",b:"The strong nuclear force binds nucleons together, overcoming the electrostatic repulsion between protons."}]},
+
+    {type:'mcq', q:"The maximum number of electrons that can occupy a shell with principal quantum number n is:",
+     opts:["n²","2n","2n²","4n"], ans:2,
+     explain:[{l:"Answer",b:"The maximum electron capacity of a shell is 2n²."}]},
+
+    {type:'mcq', q:"If the n = 3 shell were not allowed to exist, how many elements would be possible in the periodic table (per this course's reference answer)?",
+     opts:["18","20","28","36"], ans:2,
+     explain:[{l:"Answer",b:"Per the reference key, removing the n=3 shell limits the periodic table to 28 possible elements."}]},
+
+    {type:'mcq', q:"True or False: The orbital (angular momentum) quantum number is the same as the azimuthal quantum number.",
+     opts:["True","False","Only for s-orbitals","Only for d-orbitals"], ans:0,
+     explain:[{l:"Answer",b:"'Orbital quantum number' and 'azimuthal quantum number' are two names for the same quantum number, l."}]},
+
+    {type:'mcq', q:"What is the approximate mass of an electron?",
+     opts:["1.67 × 10⁻²⁷ kg","9.11 × 10⁻³¹ kg","1.60 × 10⁻¹⁹ kg","6.63 × 10⁻³⁴ kg"], ans:1,
+     explain:[{l:"Answer",b:"The rest mass of an electron is approximately 9.11 × 10⁻³¹ kg."}]},
+
+    {type:'mcq', q:"How many electrons can occupy the d sub-shell of the M shell (n = 3)?",
+     opts:["2","6","10","14"], ans:2,
+     explain:[{l:"Answer",b:"A d sub-shell holds a maximum of 10 electrons (5 orbitals × 2 electrons each)."}]},
+
+    {type:'mcq', q:"True or False: Elements in the seventh row (period) of the periodic table are artificial (man-made) and not naturally occurring.",
+     opts:["True","False","Only half of them","Only the transition metals"], ans:0,
+     explain:[{l:"Answer",b:"Per the reference answer key, the seventh-period elements are considered artificially synthesized rather than naturally occurring."}]},
+
+    {type:'mcq', q:"Which combination of quantum numbers (n, l, mₗ, mₛ) is NOT physically possible?",
+     opts:["(2, 1, 0, +½)","(3, 2, 1, −½)","(1, 1, 1, −½)","(2, 0, 0, +½)"], ans:2,
+     explain:[{l:"Answer",b:"For n = 1, l can only be 0, so l = 1 (and mₗ = 1) is impossible — this combination violates the quantum number rules."}]},
+
+    {type:'mcq', q:"What type of atomic bond is present in NaCl?",
+     opts:["Covalent","Metallic","Ionic","Van der Waals"], ans:2,
+     explain:[{l:"Answer",b:"NaCl is held together by ionic bonding — electrostatic attraction between Na⁺ and Cl⁻ ions."}]},
+
+    {type:'mcq', q:"The sharing of electrons between atoms results in which type of bond?",
+     opts:["Ionic bond","Metallic bond","Covalent bond","Van der Waals bond"], ans:2,
+     explain:[{l:"Answer",b:"Covalent bonding is characterized by the sharing of electron pairs between atoms."}]},
+
+    {type:'mcq', q:"Which of the following is a covalently bonded crystal?",
+     opts:["Sodium chloride","Germanium","Copper","Aluminium"], ans:1,
+     explain:[{l:"Answer",b:"Germanium, like silicon and diamond, forms a covalently bonded crystal structure."}]},
+
+    {type:'mcq', q:"Metallic bonding is NOT characterized by which of the following?",
+     opts:["A 'sea' of delocalized electrons","Good electrical conductivity","Malleability","Directionality"], ans:3,
+     explain:[{l:"Answer",b:"Unlike covalent bonds, metallic bonds are non-directional, since the delocalized electron sea bonds equally in all directions."}]},
+
+    {type:'mcq', q:"Per this course's reference key, hydrogen bonds are described as stronger than:",
+     opts:["Van der Waals forces","Metallic bonds","Covalent bonds","Ionic bonds"], ans:1,
+     explain:[{l:"Answer",b:"Per the reference answer key used in this course, hydrogen bonds are classed as stronger than metallic bonds."}]},
+
+    {type:'mcq', q:"Mixed ionic-covalent bonding is characteristically found in:",
+     opts:["Metals","Semiconductors","Noble gases","Pure ionic salts"], ans:1,
+     explain:[{l:"Answer",b:"Many semiconductor compounds exhibit a mixture of ionic and covalent bonding character."}]},
+
+    {type:'mcq', q:"Thermal expansion in solids arises mainly from:",
+     opts:["Increase in electron mobility","Asymmetry of the interatomic potential energy curve","Decrease in bond strength with heating","Increase in atomic number"], ans:1,
+     explain:[{l:"Answer",b:"The asymmetric (anharmonic) shape of the interatomic potential well means the average atomic spacing increases as vibration amplitude grows with temperature — this is thermal expansion."}]},
+
+    {type:'mcq', q:"A high elastic modulus in a material generally arises from:",
+     opts:["Low atomic packing","High strength of interatomic bonds","Low melting point","High thermal expansion"], ans:1,
+     explain:[{l:"Answer",b:"Elastic modulus reflects the stiffness of the interatomic bonds — stronger bonds give a higher modulus."}]},
+  ],
+
+  phase: [
+    {type:'mcq', q:"Pipes for bicycle frames are typically made of:",
+     opts:["Cast iron","Cold rolled steel","Stainless steel","Copper"], ans:1,
+     explain:[{l:"Answer",b:"Cold rolled steel is commonly used for bicycle frame tubing."}]},
+
+    {type:'mcq', q:"Railway rails are normally made of:",
+     opts:["Low carbon steel","Medium carbon steel","High carbon steel","Cast iron"], ans:2,
+     explain:[{l:"Answer",b:"High carbon steel gives rails the hardness and wear resistance needed under repeated wheel loading."}]},
+
+    {type:'mcq', q:"The crystal structure of a material is generally examined by:",
+     opts:["Optical microscopy","Naked eye","Electron beam welding","X-ray techniques"], ans:3,
+     explain:[{l:"Answer",b:"X-ray diffraction is the standard technique for examining a material's crystal structure."}]},
+
+    {type:'mcq', q:"Which class of materials has the highest specific strength among common structural materials?",
+     opts:["Steel alloys","Titanium alloys","Aluminium alloys","Copper alloys"], ans:1,
+     explain:[{l:"Answer",b:"Titanium alloys offer the best strength-to-weight (specific strength) ratio among common structural materials."}]},
+
+    {type:'mcq', q:"Which of the following statements about aluminium's properties is FALSE?",
+     opts:["It has low density","Wear resistance is very good","It has good electrical conductivity","It is corrosion resistant"], ans:1,
+     explain:[{l:"Answer",b:"Aluminium actually has relatively poor wear resistance, making this statement false."}]},
+
+    {type:'mcq', q:"Stiffness is the ability of a material to resist:",
+     opts:["Deformation under stress","Fracture under impact","Corrosion","Thermal expansion"], ans:0,
+     explain:[{l:"Answer",b:"Stiffness describes a material's resistance to elastic deformation under an applied load."}]},
+
+    {type:'mcq', q:"The macrostructure of a material is typically examined by:",
+     opts:["Naked eye","Electron microscope","X-ray diffraction","Scanning tunneling microscope"], ans:0,
+     explain:[{l:"Answer",b:"Macrostructure refers to features visible to the naked eye or at low magnification."}]},
+
+    {type:'mcq', q:"A reversible change in the atomic structure of steel, accompanied by a change in properties, is called:",
+     opts:["Allotropic change","Plastic deformation","Work hardening","Recrystallization"], ans:0,
+     explain:[{l:"Answer",b:"This reversible structural transformation (e.g. FCC ⇌ BCC iron) is called an allotropic change."}]},
+
+    {type:'mcq', q:"In a single-component system, what is the maximum number of phases that can coexist in equilibrium?",
+     opts:["1","2","3","4"], ans:2,
+     explain:[{l:"Answer",b:"Using Gibbs' phase rule with F = 0 and C = 1, up to 3 phases can coexist in a single-component system (e.g. the triple point)."}]},
+
+    {type:'mcq', q:"Composites such as carbon-carbon composites, special alloys, and ceramics are especially valued for their properties at:",
+     opts:["Low temperatures","Room temperature","High temperatures","Sub-zero temperatures"], ans:2,
+     explain:[{l:"Answer",b:"These materials retain strength and stability at high operating temperatures, where conventional metals fail."}]},
+
+    {type:'mcq', q:"A crystallographic plane has Miller indices [3 3 6]. What are its intercepts (in terms of a and c)?",
+     opts:["(a, a, c)","(3a, 3a, 6c)","(a, a, 2c)","(a/3, a/3, c/6)"], ans:2,
+     explain:[{l:"Answer",b:"Taking reciprocals of (3 3 6) and simplifying gives intercepts of (a, a, 2c)."}]},
+
+    {type:'mcq', q:"Which of the following forms a covalent bond?",
+     opts:["Sodium chloride","Germanium","Copper","Iron"], ans:1,
+     explain:[{l:"Answer",b:"Germanium forms a covalently bonded crystal structure, like silicon and diamond."}]},
+
+    {type:'mcq', q:"Slow, time-dependent plastic deformation of a material under constant stress is called:",
+     opts:["Creep","Fatigue","Fracture","Necking"], ans:0,
+     explain:[{l:"Answer",b:"Creep is the gradual, time-dependent plastic deformation that occurs under sustained constant stress, especially at elevated temperature."}]},
+
+    {type:'mcq', q:"Gibbs' phase rule, as used in this course's reference material, is expressed as:",
+     opts:["F − P = C + 2","F = C − P + 2","F + P = C − 2","P = F + C − 2"], ans:0,
+     explain:[{l:"Answer",b:"This is the form of the phase rule given in the reference answer key for this course."}]},
+
+    {type:'mcq', q:"For a system with 2 components and 2 phases in equilibrium, using Gibbs' phase rule, the degree of freedom is:",
+     opts:["0","1","2","3"], ans:2,
+     explain:[{l:"Answer",b:"With C = 2 and P = 2 in the phase rule, F works out to 2 per the reference answer key."}]},
+
+    {type:'mcq', q:"When FCC and BCC iron coexist in equilibrium, the degree of freedom is:",
+     opts:["0","1","2","3"], ans:1,
+     explain:[{l:"Answer",b:"With one component (iron) and two coexisting phases, the degree of freedom is 1."}]},
+
+    {type:'mcq', q:"Which of the following is NOT one of the Hume-Rothery conditions for unlimited solid solubility between two metals?",
+     opts:["Similar atomic size","Same crystal structure","Equal ionic valence","Similar electronegativity"], ans:2,
+     explain:[{l:"Answer",b:"Equal ionic valence is not one of the Hume-Rothery rules; the rules concern atomic size, crystal structure, and electronegativity."}]},
+
+    {type:'mcq', q:"A diagram that shows the phases present and their composition as a function of temperature and alloy composition is called a:",
+     opts:["Stress-strain diagram","Phase diagram","Fatigue diagram","Creep diagram"], ans:1,
+     explain:[{l:"Answer",b:"This describes a phase diagram (also called an equilibrium or constitutional diagram)."}]},
+
+    {type:'mcq', q:"The state in which the characteristics of the phases present remain constant indefinitely, given unchanging external conditions, is called:",
+     opts:["Metastability","Phase equilibrium","Supersaturation","The eutectic point"], ans:1,
+     explain:[{l:"Answer",b:"This describes phase equilibrium, where phase properties stay constant as long as conditions don't change."}]},
+
+    {type:'mcq', q:"For a system where the number of components equals the number of phases, the degree of freedom is:",
+     opts:["1","2","3","0"], ans:1,
+     explain:[{l:"Answer",b:"When components and phases are equal, the phase rule gives a degree of freedom of 2."}]},
+
+    {type:'mcq', q:"In steel, cementite occurring in lamellar/particle form together with ferrite is known as:",
+     opts:["Austenite","Martensite","Pearlite","Bainite"], ans:2,
+     explain:[{l:"Answer",b:"Pearlite is the lamellar mixture of ferrite and cementite formed on slow cooling of eutectoid steel."}]},
+
+    {type:'mcq', q:"In a system with C components, what is the maximum number of phases that can coexist in equilibrium?",
+     opts:["C","C + 1","C + 2","2C"], ans:2,
+     explain:[{l:"Answer",b:"The maximum number of coexisting phases, from the phase rule with F = 0, is C + 2."}]},
+
+    {type:'mcq', q:"During cooling of eutectoid steel, complete transformation of austenite occurs:",
+     opts:["Well above 723°C","At exactly 900°C","Just before 723°C","Only below 0°C"], ans:2,
+     explain:[{l:"Answer",b:"The eutectoid transformation of austenite completes just before the eutectoid temperature of 723°C."}]},
+
+    {type:'mcq', q:"In a single-component system, what is the maximum number of phases coexisting in equilibrium (per the alternate answer key emphasis in this course)?",
+     opts:["1","2","3","4"], ans:0,
+     explain:[{l:"Answer",b:"Depending on the exact conditions considered, this course's material also lists 1 phase as the answer emphasized in some question variants — review both variants (1 and 3) before the exam."}]},
+
+    {type:'mcq', q:"A reaction in which a single solid phase transforms on cooling into two different solid phases is called a:",
+     opts:["Eutectic reaction","Eutectoid reaction","Peritectic reaction","Monotectic reaction"], ans:1,
+     explain:[{l:"Answer",b:"A eutectoid reaction converts one solid phase into two different solid phases on cooling."}]},
+
+    {type:'mcq', q:"What fraction of pearlite is present in a 0.55% carbon steel (approximately)?",
+     opts:["0.35","0.55","0.69","0.90"], ans:2,
+     explain:[{l:"Answer",b:"Using the lever rule on the Fe-Fe3C diagram for 0.55% C steel gives a pearlite fraction of approximately 0.69."}]},
+
+    {type:'mcq', q:"A phase diagram is NOT typically referred to as a:",
+     opts:["Equilibrium diagram","Constitutional diagram","Phase constitute","Constitution diagram"], ans:2,
+     explain:[{l:"Answer",b:"'Phase constitute' is not a recognized alternate name for a phase diagram, unlike equilibrium/constitutional/constitution diagram."}]},
+
+    {type:'mcq', q:"A solid solution can be of all the following types EXCEPT:",
+     opts:["Substitutional","Interstitial","Coarsional","Ordered"], ans:2,
+     explain:[{l:"Answer",b:"'Coarsional' is not a recognized type of solid solution; the real categories include substitutional, interstitial, and ordered."}]},
+
+    {type:'mcq', q:"A ternary phase diagram plots temperature against:",
+     opts:["Pressure","Concentration (composition)","Time","Density"], ans:1,
+     explain:[{l:"Answer",b:"A ternary phase diagram maps phase behaviour against temperature and the concentration of the three components."}]},
+
+    {type:'mcq', q:"In an alloy, the element present in the largest proportion is called the:",
+     opts:["Solute","Impurity","Base (parent) metal","Alloying element"], ans:2,
+     explain:[{l:"Answer",b:"The element with the largest proportion in an alloy is referred to as the base or parent metal."}]},
+
+    {type:'mcq', q:"A neutral aqueous solution has a pH of:",
+     opts:["0","7","14","1"], ans:1,
+     explain:[{l:"Answer",b:"Pure water at 25°C is neutral with a pH of 7."}]},
+
+    {type:'mcq', q:"Which of the following pipe materials is the LEAST resistant to corrosion?",
+     opts:["Stainless steel","Mild steel","Copper","PVC"], ans:1,
+     explain:[{l:"Answer",b:"Mild steel lacks the chromium content of stainless steel, making it the least corrosion-resistant option here."}]},
+
+    {type:'mcq', q:"A foundry crucible used for melting metals is typically made of:",
+     opts:["Cast iron","Aluminium","Stainless steel","Graphite"], ans:3,
+     explain:[{l:"Answer",b:"Graphite crucibles withstand very high temperatures and are standard in foundry practice."}]},
+
+    {type:'mcq', q:"Which of the following is a common amorphous solid?",
+     opts:["Diamond","Glass","Quartz crystal","Silicon"], ans:1,
+     explain:[{l:"Answer",b:"Glass lacks long-range atomic order, making it a classic amorphous (non-crystalline) solid."}]},
+
+    {type:'mcq', q:"Which bonding type is characterized by a 'sea' of delocalized electrons surrounding positive ion cores?",
+     opts:["Ionic","Covalent","Metallic","Van der Waals"], ans:2,
+     explain:[{l:"Answer",b:"Metallic bonding involves a delocalized 'electron sea' shared among positive metal ion cores."}]},
+
+    {type:'mcq', q:"The property that causes a material to break with little or no permanent (plastic) distortion is called:",
+     opts:["Ductility","Toughness","Brittleness","Malleability"], ans:2,
+     explain:[{l:"Answer",b:"Brittleness describes fracture with minimal plastic deformation beforehand."}]},
+
+    {type:'mcq', q:"Indium Tin Oxide (ITO) and Yttrium Aluminium Garnet (YAG) are both classified as which type of material?",
+     opts:["Structural materials","Optical materials","Magnetic materials","Biomaterials"], ans:1,
+     explain:[{l:"Answer",b:"ITO and YAG are both important optical materials, used in displays and lasers respectively."}]},
+
+    {type:'mcq', q:"Apart from iron and carbon, the most prominent alloying element in stainless steel is:",
+     opts:["Nickel","Chromium","Manganese","Molybdenum"], ans:1,
+     explain:[{l:"Answer",b:"Chromium is the key element that gives stainless steel its corrosion resistance."}]},
+
+    {type:'mcq', q:"Which class of materials is useful for structural applications above 2000°C?",
+     opts:["Polymers","Metals","Ceramics","Composites"], ans:2,
+     explain:[{l:"Answer",b:"Ceramics retain strength and stability at extremely high temperatures where metals and polymers would fail."}]},
+
+    {type:'mcq', q:"PZT piezoelectric materials are composed of lead, zirconium, and:",
+     opts:["Titanate","Tungstate","Aluminate","Silicate"], ans:0,
+     explain:[{l:"Answer",b:"PZT stands for lead zirconium titanate."}]},
+
+    {type:'mcq', q:"Diamond's structure is based on which type of atom-to-atom bonding?",
+     opts:["Ionic bonds","Metallic bonds","Covalent bonds","Van der Waals bonds"], ans:2,
+     explain:[{l:"Answer",b:"Diamond's exceptional hardness comes from its rigid network of covalent bonds."}]},
+
+    {type:'mcq', q:"Which of the following is an example of a polymer material?",
+     opts:["Phenolics","Alumina","Tungsten carbide","Brass"], ans:0,
+     explain:[{l:"Answer",b:"Phenolic resins are a classic example of a synthetic polymer."}]},
+
+    {type:'mcq', q:"Which type of solid solution forms when solute atoms occupy the spaces between solvent atoms, rather than replacing them?",
+     opts:["Substitutional solid solution","Interstitial solid solution","Intermetallic compound","Eutectic mixture"], ans:1,
+     explain:[{l:"Answer",b:"An interstitial solid solution forms when small solute atoms fit into the gaps between the larger solvent atoms."}]},
+
+    {type:'mcq', q:"A phase diagram is also commonly known as an equilibrium diagram or a:",
+     opts:["Fatigue diagram","Constitutional diagram","Hysteresis diagram","Nucleation diagram"], ans:1,
+     explain:[{l:"Answer",b:"'Constitutional diagram' is a recognized alternate name for a phase diagram."}]},
+
+    {type:'mcq', q:"N-type germanium is obtained by doping intrinsic germanium with:",
+     opts:["Boron","Phosphorous","Aluminium","Gallium"], ans:1,
+     explain:[{l:"Answer",b:"Phosphorous, a pentavalent (Group V) element, donates extra electrons to germanium, producing an n-type semiconductor."}]},
+
+    {type:'mcq', q:"A Zener diode is primarily used for:",
+     opts:["Rectification","Amplification","Voltage stabilization","Oscillation"], ans:2,
+     explain:[{l:"Answer",b:"Zener diodes operate in reverse breakdown to provide a stable reference voltage, hence their use in voltage stabilization/regulation."}]},
+
+    {type:'mcq', q:"Stainless steels owe their corrosion resistance mainly to the presence of:",
+     opts:["Nickel","Carbon","Chromium","Manganese"], ans:2,
+     explain:[{l:"Answer",b:"Chromium forms a passive oxide layer on the steel surface that resists corrosion."}]},
+  ],
+
+  mechanical: [
+    {type:'mcq', q:"Which of the following is a direct measure of a material's ductility?",
+     opts:["Hardness number","Percentage elongation","Impact strength","Fatigue limit"], ans:1,
+     explain:[{l:"Answer",b:"Percentage elongation at fracture is the standard measure of a material's ductility."}]},
+
+    {type:'mcq', q:"Necking in a tensile-test specimen begins at the:",
+     opts:["Ultimate tensile stress point","Yield point","Elastic limit","Fracture point immediately"], ans:0,
+     explain:[{l:"Answer",b:"Necking (localized cross-sectional reduction) begins once the ultimate tensile stress is reached."}]},
+
+    {type:'mcq', q:"A PN junction is formed by joining P-type and N-type semiconductor material in such a manner that:",
+     opts:["Electrons and holes diffuse to give a depletion layer","No charge carriers move across the junction","Only electrons cross the junction","The junction becomes purely resistive"], ans:0,
+     explain:[{l:"Answer",b:"At the junction, electrons and holes diffuse across and recombine, leaving a charge-depleted region called the depletion layer."}]},
+
+    {type:'mcq', q:"Hardness of a material is best defined as its resistance to:",
+     opts:["Elastic deformation","Permanent (plastic) deformation or indentation","Corrosion","Thermal expansion"], ans:1,
+     explain:[{l:"Answer",b:"Hardness measures a material's resistance to localized plastic deformation, such as indentation or scratching."}]},
+
+    {type:'mcq', q:"Toughness of a material is a measure of its ability to absorb energy:",
+     opts:["Elastically only","Up to fracture, including plastic deformation","While at rest","Only under compression"], ans:1,
+     explain:[{l:"Answer",b:"Toughness is the total energy a material can absorb before fracturing, covering both elastic and plastic regions."}]},
+
+    {type:'mcq', q:"Fatigue failure in a material occurs mainly due to:",
+     opts:["A single large static load","Repeated cyclic loading, often below the ultimate tensile strength","Excessive heating alone","Chemical corrosion only"], ans:1,
+     explain:[{l:"Answer",b:"Fatigue results from repeated cyclic stresses that can cause failure even below the material's ultimate tensile strength."}]},
+
+    {type:'mcq', q:"In semiconductor doping, adding a pentavalent (Group V) impurity to silicon produces:",
+     opts:["P-type semiconductor","N-type semiconductor","Intrinsic semiconductor","Insulator"], ans:1,
+     explain:[{l:"Answer",b:"Pentavalent dopants (e.g. phosphorous, arsenic) contribute extra free electrons, forming n-type material."}]},
+
+    {type:'mcq', q:"Adding a trivalent (Group III) impurity, such as boron, to silicon produces:",
+     opts:["P-type semiconductor","N-type semiconductor","Intrinsic semiconductor","Superconductor"], ans:0,
+     explain:[{l:"Answer",b:"Trivalent dopants create electron deficiencies (holes), producing p-type material."}]},
+
+    {type:'mcq', q:"The energy band gap of a typical semiconductor material (such as silicon) at room temperature is approximately:",
+     opts:["0 eV","1.1 eV","5 eV","10 eV"], ans:1,
+     explain:[{l:"Answer",b:"Silicon has a band gap of about 1.1 eV at room temperature, intermediate between conductors and insulators."}]},
+
+    {type:'mcq', q:"In a semiconductor diode, the depletion region is characterized by:",
+     opts:["An abundance of free charge carriers","A region depleted of mobile charge carriers","High electrical conductivity","No electric field"], ans:1,
+     explain:[{l:"Answer",b:"The depletion region forms around the junction where mobile charge carriers have diffused away, leaving fixed ion charges and an internal electric field."}]},
+
+    {type:'mcq', q:"Which mechanical test is used to determine a material's resistance to indentation (hardness)?",
+     opts:["Charpy impact test","Brinell/Rockwell test","Tensile test","Fatigue test"], ans:1,
+     explain:[{l:"Answer",b:"Brinell and Rockwell tests measure resistance to indentation, which defines hardness."}]},
+
+    {type:'mcq', q:"The elastic limit of a material is the point beyond which:",
+     opts:["The material returns fully to its original shape","Permanent (plastic) deformation begins to occur","The material becomes brittle","The material's density changes"], ans:1,
+     explain:[{l:"Answer",b:"Beyond the elastic limit, the material no longer fully recovers its shape and begins to deform plastically."}]},
+  ],
+};
+// ── HELPERS ──
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function checkFillAnswer(userAnswer, acceptedAnswers) {
+  const clean = userAnswer.trim().toLowerCase();
+  return acceptedAnswers.some(a => a.toLowerCase() === clean);
+}
+
+function buildFlatQuestions() {
+  const f = shuffle(RAW_QUESTIONS.crystal).map((q,i) => ({...q, section:'Crystal & Bonding', sectionKey:'A', globalIdx:i}));
+  const se = shuffle(RAW_QUESTIONS.phase).map((q,i) => ({...q, section:'Phases & Alloys', sectionKey:'B', globalIdx:f.length+i}));
+  const hs = shuffle(RAW_QUESTIONS.mechanical).map((q,i) => ({...q, section:'Mech. & Electronic', sectionKey:'C', globalIdx:f.length+se.length+i}));
+  return [...f, ...se, ...hs];
+}
+
+// ── STATE ──
+let flatQ = [];
+let answers = [];
+let current = 0;
+let timeLeft = 60 * 60;
+let timerID = null;
+let finished = false;
+let quizActive = false;
+
+const TOTAL_Q = RAW_QUESTIONS.crystal.length + RAW_QUESTIONS.phase.length + RAW_QUESTIONS.mechanical.length;
+document.getElementById('heroTotalQ').textContent = TOTAL_Q;
+document.querySelector('.result-of').textContent = '/ ' + TOTAL_Q;
+
+// ── GATE ──
+// Persist join status in localStorage. Some mobile browsers unload or
+// reload the tab entirely when a link hands off to a native app (e.g.
+// WhatsApp), which previously wiped the in-memory ch/gr flags and left
+// "Begin Quiz" stuck disabled even after both links were tapped.
+const GATE_CH_KEY = 'dtzTrio_joinedChannel';
+const GATE_GR_KEY = 'dtzTrio_joinedGroup';
+let ch = false;
+let gr = false;
+try {
+  ch = localStorage.getItem(GATE_CH_KEY) === '1';
+  gr = localStorage.getItem(GATE_GR_KEY) === '1';
+} catch (e) { /* localStorage unavailable — fall back to in-memory only */ }
+
+const joinChannel = document.getElementById('joinChannel');
+const joinGroup   = document.getElementById('joinGroup');
+const startBtn    = document.getElementById('startBtn');
+const gateStatus  = document.getElementById('gateStatus');
+const gateText    = document.getElementById('gateText');
+
+function refreshGate() {
+  joinChannel.classList.toggle('joined', ch);
+  joinGroup.classList.toggle('joined', gr);
+  if (ch && gr) {
+    gateStatus.classList.add('ok');
+    gateText.textContent = "You're in! Ready to begin.";
+    startBtn.disabled = false;
+  } else {
+    gateStatus.classList.remove('ok');
+    startBtn.disabled = true;
+    const missing = [];
+    if (!ch) missing.push('Channel');
+    if (!gr) missing.push('Group');
+    gateText.textContent = `Join the ${missing.join(' and ')} above to unlock`;
+  }
+}
+
+function markJoined(which) {
+  if (which === 'channel') {
+    ch = true;
+    try { localStorage.setItem(GATE_CH_KEY, '1'); } catch (e) {}
+  } else if (which === 'group') {
+    gr = true;
+    try { localStorage.setItem(GATE_GR_KEY, '1'); } catch (e) {}
+  }
+  refreshGate();
+}
+
+joinChannel.addEventListener('click', () => markJoined('channel'));
+joinGroup.addEventListener('click',   () => markJoined('group'));
+
+// Re-apply gate state whenever the tab becomes visible/focused again —
+// this covers browsers that reload the page after switching to the
+// WhatsApp app and back, since the persisted localStorage flags will
+// still say a link was tapped.
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshGate(); });
+window.addEventListener('pageshow', refreshGate);
+window.addEventListener('focus', refreshGate);
+
+refreshGate();
+
+// ── ANTI-CHEAT (20 second countdown) ──
+let antiCheatActive = false;
+const overlay = document.getElementById('antiCheatOverlay');
+const acCount  = document.getElementById('acCount');
+
+document.addEventListener('visibilitychange', () => {
+  if (!quizActive || finished) return;
+  if (document.hidden) triggerAntiCheat();
+});
+
+function triggerAntiCheat() {
+  if (antiCheatActive) return;
+  antiCheatActive = true;
+  clearInterval(timerID);
+  overlay.classList.add('active');
+  let c = 20;
+  acCount.textContent = `Restarting in ${c}…`;
+  const iv = setInterval(() => {
+    c--;
+    if (c <= 0) {
+      clearInterval(iv);
+      overlay.classList.remove('active');
+      antiCheatActive = false;
+      resetQuiz();
+    } else {
+      acCount.textContent = `Restarting in ${c}…`;
+    }
+  }, 1000);
+}
+
+function resetQuiz() {
+  finished = false;
+  timeLeft = 60 * 60;
+  flatQ    = buildFlatQuestions();
+  answers  = new Array(flatQ.length).fill(null);
+  current  = 0;
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('resultScreen').classList.add('hidden');
+  buildDots();
+  render(0);
+  timerID = setInterval(tick, 1000);
+  updateTimerDisplay();
+}
+
+// ── TOAST ──
+let toastTimer = null;
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${msg}`;
+  document.body.appendChild(t);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.remove(), 3000);
+}
+
+// ── QUIZ FLOW ──
+document.getElementById('startBtn').addEventListener('click',  startQuiz);
+document.getElementById('backBtn').addEventListener('click',   () => go(current - 1));
+document.getElementById('nextBtn').addEventListener('click',   () => go(current + 1));
+document.getElementById('finishBtn').addEventListener('click', () => {
+  const answered = answers.filter(a => a !== null).length;
+  if (answered < 30) {
+    showToast(`Answer at least 30 questions to submit. You've answered ${answered}.`);
+    return;
+  }
+  submitQuiz();
+});
+document.getElementById('retryBtn').addEventListener('click', () => location.reload());
+
+function startQuiz() {
+  flatQ    = buildFlatQuestions();
+  answers  = new Array(flatQ.length).fill(null);
+  current  = 0;
+  finished = false;
+  quizActive = true;
+  document.getElementById('startScreen').classList.add('hidden');
+  document.getElementById('quizScreen').classList.remove('hidden');
+  document.getElementById('timer').classList.remove('hidden');
+  document.getElementById('calcFab').classList.remove('hidden');
+  buildDots();
+  render(0);
+  timerID = setInterval(tick, 1000);
+  updateTimerDisplay();
+}
+
+function tick() {
+  timeLeft--;
+  if (timeLeft <= 0) {
+    timeLeft = 0;
+    updateTimerDisplay();
+    clearInterval(timerID);
+    submitQuiz();
+    return;
+  }
+  updateTimerDisplay();
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+  const s = (timeLeft % 60).toString().padStart(2, '0');
+  const el = document.getElementById('timer');
+  document.getElementById('timerText').textContent = `${m}:${s}`;
+  el.classList.toggle('warn', timeLeft <= 300);
+}
+
+function go(i) {
+  if (i < 0 || i >= flatQ.length) return;
+  if (flatQ[current].type === 'fill') {
+    const inp = document.getElementById('fillInput');
+    if (inp) answers[current] = inp.value || null;
+  }
+  current = i;
+  render(i);
+}
+
+function render(i) {
+  const item = flatQ[i];
+  document.getElementById('sectionTag').innerHTML = `<i class="fa-solid ${sectionIcon(item.sectionKey)}"></i> ${item.section}`;
+  document.getElementById('qCounter').textContent   = `Question ${i + 1} of ${flatQ.length}`;
+
+  const typeTag = document.getElementById('typeTag');
+  if (item.type === 'fill') {
+    typeTag.classList.remove('hidden');
+  } else {
+    typeTag.classList.add('hidden');
+  }
+
+  const answered = answers.filter(a => a !== null).length;
+  document.getElementById('progressFill').style.width = (answered / flatQ.length * 100) + '%';
+
+  document.getElementById('qText').innerHTML = item.q;
+
+  const ow = document.getElementById('optsWrap');
+  ow.innerHTML = '';
+
+  if (item.type === 'fill') {
+    const wrap = document.createElement('div');
+    wrap.className = 'fill-wrap';
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'fill-input';
+    inp.id = 'fillInput';
+    inp.placeholder = 'Type your answer here…';
+    inp.value = answers[i] || '';
+    inp.autocomplete = 'off';
+    inp.addEventListener('input', () => {
+      answers[i] = inp.value || null;
+      updateDots();
+    });
+    inp.addEventListener('keydown', e => {
+      if (e.key === 'Enter') go(current + 1);
+    });
+    const hint = document.createElement('div');
+    hint.className = 'fill-hint';
+    hint.innerHTML = '<i class="fa-solid fa-circle-info"></i> Tip: spelling and units matter — write carefully.';
+    wrap.appendChild(inp);
+    wrap.appendChild(hint);
+    ow.appendChild(wrap);
+    setTimeout(() => inp.focus(), 50);
+  } else {
+    item.opts.forEach((opt, oi) => {
+      const d = document.createElement('div');
+      d.className = 'opt' + (answers[i] === oi ? ' selected' : '');
+      d.innerHTML = `<span class="opt-letter">${String.fromCharCode(65 + oi)}</span><span class="opt-text">${opt}</span>`;
+      d.addEventListener('click', () => {
+        if (finished) return;
+        answers[i] = oi;
+        render(i);
+        updateDots();
+      });
+      ow.appendChild(d);
+    });
+  }
+
+  document.getElementById('backBtn').disabled = (i === 0);
+  const nb = document.getElementById('nextBtn');
+  const fb = document.getElementById('finishBtn');
+  if (i === flatQ.length - 1) { nb.classList.add('hidden'); fb.classList.remove('hidden'); }
+  else { nb.classList.remove('hidden'); fb.classList.add('hidden'); }
+
+  updateDots();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function sectionIcon(key) {
+  return key === 'A' ? 'fa-cubes' : key === 'B' ? 'fa-chart-area' : 'fa-microchip';
+}
+
+function buildDots() {
+  ['dotsA','dotsB','dotsC'].forEach(id => document.getElementById(id).innerHTML = '');
+  flatQ.forEach((item, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot'; d.id = 'dot-' + i; d.title = 'Q' + (i + 1);
+    d.addEventListener('click', () => go(i));
+    const container = item.sectionKey === 'A' ? 'dotsA' : item.sectionKey === 'B' ? 'dotsB' : 'dotsC';
+    document.getElementById(container).appendChild(d);
+  });
+}
+
+function updateDots() {
+  flatQ.forEach((_, i) => {
+    const d = document.getElementById('dot-' + i);
+    if (!d) return;
+    d.classList.remove('answered', 'current');
+    if (i === current) d.classList.add('current');
+    else if (answers[i] !== null) d.classList.add('answered');
+  });
+}
+
+// ── KEYBOARD ──
+document.addEventListener('keydown', e => {
+  if (document.getElementById('quizScreen').classList.contains('hidden') || finished) return;
+  if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#calcPanel')) return;
+  if (e.key === 'ArrowRight') go(current + 1);
+  if (e.key === 'ArrowLeft')  go(current - 1);
+  if (flatQ[current] && flatQ[current].type === 'mcq') {
+    if (['1','2','3','4'].includes(e.key)) {
+      const oi = parseInt(e.key) - 1;
+      if (flatQ[current].opts[oi] !== undefined) { answers[current] = oi; render(current); }
+    }
+  }
+});
+
+// ── SUBMIT ──
+function submitQuiz() {
+  if (finished) return;
+  if (flatQ[current] && flatQ[current].type === 'fill') {
+    const inp = document.getElementById('fillInput');
+    if (inp) answers[current] = inp.value || null;
+  }
+  finished = true; quizActive = false;
+  clearInterval(timerID);
+  document.getElementById('quizScreen').classList.add('hidden');
+  document.getElementById('timer').classList.add('hidden');
+  document.getElementById('calcFab').classList.add('hidden');
+  document.getElementById('calcPanel').classList.add('hidden');
+  document.getElementById('calcBackdrop').classList.add('hidden');
+  document.getElementById('resultScreen').classList.remove('hidden');
+
+  let score = 0;
+  flatQ.forEach((item, i) => {
+    if (item.type === 'mcq') {
+      if (answers[i] === item.ans) score++;
+    } else {
+      if (answers[i] && checkFillAnswer(answers[i], item.acceptedAnswers)) score++;
+    }
+  });
+
+  const total = flatQ.length;
+  const pct = Math.round(score / total * 100);
+
+  document.getElementById('resultScore').textContent = score;
+  document.querySelector('.result-of').textContent = '/ ' + total;
+  document.getElementById('resultPct').textContent = pct + '%';
+  document.getElementById('resultMsg').innerHTML =
+    pct >= 70 ? '<i class="fa-solid fa-trophy" style="color:var(--green);"></i> Excellent performance. Review each solution to sharpen your technique.' :
+    pct >= 50 ? '<i class="fa-solid fa-arrow-trend-up" style="color:var(--accent);"></i> Good effort. Work through the explanations and retake soon.' :
+                '<i class="fa-solid fa-book" style="color:var(--purple);"></i> Keep at it — study every explanation below, then retake.';
+
+  const bd = document.getElementById('breakdownGrid');
+  bd.innerHTML = '';
+  const sectionMeta = {
+    'Crystal & Bonding': 'fa-cubes',
+    'Phases & Alloys': 'fa-chart-area',
+    'Mech. & Electronic': 'fa-microchip'
+  };
+  ['Crystal & Bonding','Phases & Alloys','Mech. & Electronic'].forEach(sec => {
+    const idx = flatQ.map((f, i) => f.section === sec ? i : -1).filter(x => x >= 0);
+    let sc = 0;
+    idx.forEach(i => {
+      const item = flatQ[i];
+      if (item.type === 'mcq' && answers[i] === item.ans) sc++;
+      else if (item.type === 'fill' && answers[i] && checkFillAnswer(answers[i], item.acceptedAnswers)) sc++;
+    });
+    const sp = idx.length > 0 ? Math.round(sc / idx.length * 100) : 0;
+    const c = document.createElement('div');
+    c.className = 'bd-card';
+    c.innerHTML = `<div class="bd-name"><i class="fa-solid ${sectionMeta[sec]}"></i> ${sec}</div><div><span class="bd-score">${sc}</span><span class="bd-total"> / ${idx.length}</span></div><div class="bd-bar"><div class="bd-bar-fill" style="width:0%"></div></div>`;
+    bd.appendChild(c);
+    setTimeout(() => { c.querySelector('.bd-bar-fill').style.width = sp + '%'; }, 150);
+  });
+
+  const rl = document.getElementById('reviewList');
+  rl.innerHTML = '';
+  flatQ.forEach((item, i) => {
+    let isRight = false;
+    let chosenText = 'No answer';
+    let corrText = '';
+
+    if (item.type === 'mcq') {
+      isRight = answers[i] === item.ans;
+      chosenText = answers[i] !== null ? item.opts[answers[i]] : 'No answer';
+      corrText = item.opts[item.ans];
+    } else {
+      isRight = answers[i] ? checkFillAnswer(answers[i], item.acceptedAnswers) : false;
+      chosenText = answers[i] || 'No answer';
+      corrText = item.acceptedAnswers[0];
+    }
+
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (isRight ? 'right' : 'miss');
+    const stepsHTML = (item.explain || []).map(s =>
+      `<div class="ex-step"><div class="ex-step-label"><i class="fa-solid fa-circle-check"></i> ${s.l}</div><div class="ex-step-body">${s.b.replace(/\n/g,'<br>')}</div></div>`
+    ).join('');
+
+    div.innerHTML = `
+      <div class="ri-section"><i class="fa-solid ${sectionMeta[item.section]}"></i> ${item.section}${item.type === 'fill' ? ' · Fill-in-blank' : ''}</div>
+      <div class="ri-q">${i + 1}. ${item.q}</div>
+      <div class="ri-ans ${isRight ? 'right' : 'wrong'}"><i class="fa-solid ${isRight ? 'fa-circle-check' : 'fa-circle-xmark'}"></i> Your answer: ${chosenText}</div>
+      ${!isRight ? `<div class="ri-ans correct-reveal"><i class="fa-solid fa-circle-check"></i> Correct: ${corrText}</div>` : ''}
+      ${stepsHTML ? `<button class="explain-btn" onclick="toggleExplain(this)"><span><i class="fa-solid fa-lightbulb"></i> Show Solution</span><span class="explain-arrow"><i class="fa-solid fa-chevron-down"></i></span></button><div class="explain-box">${stepsHTML}</div>` : ''}
+    `;
+    rl.appendChild(div);
+  });
+}
+
+function toggleExplain(btn) {
+  const box  = btn.nextElementSibling;
+  const open = box.classList.contains('open');
+  box.classList.toggle('open', !open);
+  btn.classList.toggle('open', !open);
+  btn.querySelector('span').innerHTML = open
+    ? '<i class="fa-solid fa-lightbulb"></i> Show Solution'
+    : '<i class="fa-solid fa-book-open"></i> Hide Solution';
+}
+
+// ══════════════════════════════════════════
+// ── DTZ CALCULATOR ──
+// ══════════════════════════════════════════
+(function() {
+  const fab      = document.getElementById('calcFab');
+  const backdrop = document.getElementById('calcBackdrop');
+  const panel    = document.getElementById('calcPanel');
+  const header   = document.getElementById('calcHeader');
+  const closeBtn = document.getElementById('calcClose');
+  const exprEl   = document.getElementById('calcExpr');
+  const resEl    = document.getElementById('calcResult');
+  const grid     = document.getElementById('calcGrid');
+  const modeDeg  = document.getElementById('calcModeDeg');
+  const modeRad  = document.getElementById('calcModeRad');
+
+  let expr = '';
+  let angleMode = 'deg';
+  let justEvaluated = false;
+
+  const BUTTONS = [
+    {label:'AC',  cls:'clear', act:'clear'},
+    {label:'DEL', cls:'clear', act:'del'},
+    {label:'%',   cls:'op',    act:'insert', val:'%'},
+    {label:'÷',   cls:'op',    act:'insert', val:'÷'},
+
+    {label:'sin', cls:'fn', act:'insert', val:'sin('},
+    {label:'cos', cls:'fn', act:'insert', val:'cos('},
+    {label:'tan', cls:'fn', act:'insert', val:'tan('},
+    {label:'×',   cls:'op', act:'insert', val:'×'},
+
+    {label:'log', cls:'fn', act:'insert', val:'log('},
+    {label:'ln',  cls:'fn', act:'insert', val:'ln('},
+    {label:'√',   cls:'fn', act:'insert', val:'√('},
+    {label:'−',   cls:'op', act:'insert', val:'−'},
+
+    {label:'π',   cls:'fn', act:'insert', val:'π'},
+    {label:'e',   cls:'fn', act:'insert', val:'e'},
+    {label:'^',   cls:'op', act:'insert', val:'^'},
+    {label:'+',   cls:'op', act:'insert', val:'+'},
+
+    {label:'7', act:'insert', val:'7'},
+    {label:'8', act:'insert', val:'8'},
+    {label:'9', act:'insert', val:'9'},
+    {label:'(', act:'insert', val:'('},
+
+    {label:'4', act:'insert', val:'4'},
+    {label:'5', act:'insert', val:'5'},
+    {label:'6', act:'insert', val:'6'},
+    {label:')', act:'insert', val:')'},
+
+    {label:'1',   act:'insert', val:'1'},
+    {label:'2',   act:'insert', val:'2'},
+    {label:'3',   act:'insert', val:'3'},
+    {label:'EXP', cls:'fn', act:'insert', val:'×10^'},
+
+    {label:'0',  act:'insert', val:'0'},
+    {label:'.',  act:'insert', val:'.'},
+    {label:'x²', cls:'fn', act:'insert', val:'^2'},
+    {label:'=',  cls:'equals', act:'eval'},
+  ];
+
+  BUTTONS.forEach(b => {
+    const btn = document.createElement('button');
+    btn.className = 'calc-btn' + (b.cls ? ' ' + b.cls : '');
+    btn.textContent = b.label;
+    btn.type = 'button';
+    btn.addEventListener('click', () => handleAction(b));
+    grid.appendChild(btn);
+  });
+
+  function handleAction(b) {
+    if (b.act === 'clear') {
+      expr = ''; justEvaluated = false; updateDisplay();
+      return;
+    }
+    if (b.act === 'del') {
+      expr = expr.slice(0, -1); justEvaluated = false; updateDisplay();
+      return;
+    }
+    if (b.act === 'insert') {
+      if (justEvaluated) {
+        // Starting a fresh calculation after an evaluated result: digits and
+        // "(" replace the old result outright; operators/functions continue
+        // from it (e.g. tapping "sin(" right after "=" wraps the answer).
+        if (/^[0-9.]$/.test(b.val) || b.val === '(' ) { expr = ''; }
+      }
+      justEvaluated = false;
+      expr += b.val;
+      updateDisplay();
+      return;
+    }
+    if (b.act === 'eval') {
+      evaluate();
+      return;
+    }
+  }
+
+  function updateDisplay() {
+    exprEl.textContent = expr || '\u00A0';
+    resEl.classList.remove('err');
+  }
+
+  function evaluate() {
+    if (!expr.trim()) return;
+    try {
+      const val = computeExpr(expr, angleMode);
+      if (val === null || Number.isNaN(val) || !Number.isFinite(val)) throw new Error('bad');
+      const display = formatResult(val);
+      const openCount  = (expr.match(/\(/g)  || []).length;
+      const closeCount = (expr.match(/\)/g) || []).length;
+      const shownExpr = openCount > closeCount ? expr + ')'.repeat(openCount - closeCount) : expr;
+      exprEl.textContent = shownExpr + ' =';
+      resEl.textContent = display;
+      resEl.classList.remove('err');
+      expr = display;
+      justEvaluated = true;
+    } catch (e) {
+      resEl.textContent = 'Error';
+      resEl.classList.add('err');
+      justEvaluated = false;
+    }
+  }
+
+  function formatResult(val) {
+    if (Math.abs(val) !== 0 && (Math.abs(val) < 1e-6 || Math.abs(val) >= 1e12)) {
+      return val.toExponential(6).replace(/e\+?(-?)(\d+)/, ' × 10^$1$2');
+    }
+    let s = parseFloat(val.toFixed(10)).toString();
+    return s;
+  }
+
+  // Tokenizer-based evaluator. This avoids the brittleness of chained
+  // string replacements (which can misfire on nested functions, negative
+  // numbers, or trig calls immediately followed by ^, EXP, etc.) by
+  // building a small recursive-descent parser over explicit tokens.
+  function computeExpr(raw, mode) {
+    let s = raw;
+
+    // Auto-close any unmatched opening parentheses so "sin(30" evaluates
+    // as "sin(30)" instead of throwing.
+    const openCount  = (s.match(/\(/g)  || []).length;
+    const closeCount = (s.match(/\)/g) || []).length;
+    if (openCount > closeCount) s += ')'.repeat(openCount - closeCount);
+
+    // Normalize the EXP shorthand ("×10^3") to explicit multiplication by
+    // a power of ten BEFORE any other symbol substitution runs, so it can
+    // never collide with a later "^" or "×" replacement.
+    s = s.replace(/×10\^/g, '*10^');
+
+    const sinT = mode === 'deg' ? (x => Math.sin(x * Math.PI / 180)) : Math.sin;
+    const cosT = mode === 'deg' ? (x => Math.cos(x * Math.PI / 180)) : Math.cos;
+    const tanT = mode === 'deg' ? (x => Math.tan(x * Math.PI / 180)) : Math.tan;
+
+    const FUNCS = {
+      'sin': sinT, 'cos': cosT, 'tan': tanT,
+      'log': Math.log10, 'ln': Math.log, '√': Math.sqrt, 'sqrt': Math.sqrt,
+    };
+    const CONSTS = { 'π': Math.PI, 'pi': Math.PI, 'e': Math.E };
+
+    // ── Tokenize ──
+    const tokens = [];
+    let i = 0;
+    const isDigit = c => c >= '0' && c <= '9';
+    const isAlpha = c => /[a-zA-Zπ√]/.test(c);
+    while (i < s.length) {
+      const c = s[i];
+      if (c === ' ') { i++; continue; }
+      if (c === '×') { tokens.push({t:'op', v:'*'}); i++; continue; }
+      if (c === '÷') { tokens.push({t:'op', v:'/'}); i++; continue; }
+      if (c === '−') { tokens.push({t:'op', v:'-'}); i++; continue; }
+      if ('+-*/^(),%'.includes(c)) { tokens.push({t: c === '(' ? 'lp' : c === ')' ? 'rp' : 'op', v:c}); i++; continue; }
+      if (isDigit(c) || c === '.') {
+        let j = i;
+        while (j < s.length && (isDigit(s[j]) || s[j] === '.')) j++;
+        tokens.push({t:'num', v:parseFloat(s.slice(i,j))});
+        i = j; continue;
+      }
+      if (isAlpha(c)) {
+        let j = i;
+        while (j < s.length && isAlpha(s[j])) j++;
+        const word = s.slice(i,j);
+        if (FUNCS[word]) tokens.push({t:'func', v:word});
+        else if (CONSTS[word] !== undefined) tokens.push({t:'num', v:CONSTS[word]});
+        else throw new Error('unknown token: ' + word);
+        i = j; continue;
+      }
+      throw new Error('unexpected char: ' + c);
+    }
+
+    // ── Recursive-descent parser (handles unary minus, ^, and % correctly) ──
+    let pos = 0;
+    const peek = () => tokens[pos];
+    const next = () => tokens[pos++];
+
+    function parseExpression() { return parseAddSub(); }
+
+    function parseAddSub() {
+      let left = parseMulDiv();
+      while (peek() && peek().t === 'op' && (peek().v === '+' || peek().v === '-')) {
+        const op = next().v;
+        const right = parseMulDiv();
+        left = op === '+' ? left + right : left - right;
+      }
+      return left;
+    }
+
+    function parseMulDiv() {
+      let left = parseUnary();
+      while (peek() && peek().t === 'op' && (peek().v === '*' || peek().v === '/')) {
+        const op = next().v;
+        const right = parseUnary();
+        left = op === '*' ? left * right : left / right;
+      }
+      return left;
+    }
+
+    function parseUnary() {
+      if (peek() && peek().t === 'op' && peek().v === '-') { next(); return -parseUnary(); }
+      if (peek() && peek().t === 'op' && peek().v === '+') { next(); return parseUnary(); }
+      return parsePower();
+    }
+
+    function parsePower() {
+      let base = parsePostfix();
+      if (peek() && peek().t === 'op' && peek().v === '^') {
+        next();
+        const exp = parseUnary(); // right-associative, allows negative exponents
+        base = Math.pow(base, exp);
+      }
+      return base;
+    }
+
+    function parsePostfix() {
+      let val = parseAtom();
+      while (peek() && peek().t === 'op' && peek().v === '%') {
+        next();
+        val = val / 100;
+      }
+      return val;
+    }
+
+    function parseAtom() {
+      const tok = peek();
+      if (!tok) throw new Error('unexpected end');
+      if (tok.t === 'num') { next(); return tok.v; }
+      if (tok.t === 'func') {
+        next();
+        if (!peek() || peek().t !== 'lp') throw new Error('expected ( after function');
+        next();
+        const arg = parseExpression();
+        if (!peek() || peek().t !== 'rp') throw new Error('expected )');
+        next();
+        return FUNCS[tok.v](arg);
+      }
+      if (tok.t === 'lp') {
+        next();
+        const val = parseExpression();
+        if (!peek() || peek().t !== 'rp') throw new Error('expected )');
+        next();
+        return val;
+      }
+      throw new Error('unexpected token');
+    }
+
+    const result = parseExpression();
+    if (pos !== tokens.length) throw new Error('trailing tokens');
+    return result;
+  }
+
+  function openCalc() {
+    panel.classList.remove('hidden');
+    backdrop.classList.remove('hidden');
+  }
+  function closeCalc() {
+    panel.classList.add('hidden');
+    backdrop.classList.add('hidden');
+  }
+
+  fab.addEventListener('click', openCalc);
+  closeBtn.addEventListener('click', closeCalc);
+  backdrop.addEventListener('click', closeCalc);
+
+  modeDeg.addEventListener('click', () => {
+    angleMode = 'deg';
+    modeDeg.classList.add('active'); modeRad.classList.remove('active');
+  });
+  modeRad.addEventListener('click', () => {
+    angleMode = 'rad';
+    modeRad.classList.add('active'); modeDeg.classList.remove('active');
+  });
+
+  // ── Drag-to-move (floating window) ──
+  // Panel opens centered on screen every time (via CSS) so it always reads
+  // as a clear floating window instead of being tucked away or looking
+  // embedded in the page. Dragging is still supported for repositioning.
+  let dragging = false, dragOffX = 0, dragOffY = 0;
+
+  function startDrag(clientX, clientY) {
+    dragging = true;
+    const rect = panel.getBoundingClientRect();
+    panel.classList.add('dragged');
+    panel.style.left = rect.left + 'px';
+    panel.style.top = rect.top + 'px';
+    dragOffX = clientX - rect.left;
+    dragOffY = clientY - rect.top;
+    panel.style.transition = 'none';
+  }
+  function moveDrag(clientX, clientY) {
+    if (!dragging) return;
+    const pw = panel.offsetWidth, ph = panel.offsetHeight;
+    let nl = clientX - dragOffX;
+    let nt = clientY - dragOffY;
+    nl = Math.min(Math.max(nl, 4), window.innerWidth - pw - 4);
+    nt = Math.min(Math.max(nt, 4), window.innerHeight - ph - 4);
+    panel.style.left = nl + 'px';
+    panel.style.top = nt + 'px';
+  }
+  function endDrag() {
+    if (!dragging) return;
+    dragging = false;
+    panel.style.transition = '';
+  }
+
+  header.addEventListener('mousedown', e => { startDrag(e.clientX, e.clientY); e.preventDefault(); });
+  window.addEventListener('mousemove', e => moveDrag(e.clientX, e.clientY));
+  window.addEventListener('mouseup', endDrag);
+
+  header.addEventListener('touchstart', e => {
+    const t = e.touches[0];
+    startDrag(t.clientX, t.clientY);
+  }, {passive:true});
+  window.addEventListener('touchmove', e => {
+    if (!dragging) return;
+    const t = e.touches[0];
+    moveDrag(t.clientX, t.clientY);
+    e.preventDefault();
+  }, {passive:false});
+  window.addEventListener('touchend', endDrag);
+
+  window.addEventListener('resize', () => {
+    if (!panel.classList.contains('hidden') && panel.classList.contains('dragged')) {
+      const pw = panel.offsetWidth, ph = panel.offsetHeight;
+      const rect = panel.getBoundingClientRect();
+      const nl = Math.min(Math.max(rect.left, 4), window.innerWidth - pw - 4);
+      const nt = Math.min(Math.max(rect.top, 4), window.innerHeight - ph - 4);
+      panel.style.left = nl + 'px';
+      panel.style.top = nt + 'px';
+    }
+  });
+
+  updateDisplay();
+})();
+</script>
+</body>
+</html>
